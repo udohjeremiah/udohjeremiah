@@ -1,7 +1,7 @@
 ---
 title: "Remix Todo App: Part 2 - Loading Data into Components and Handling Mutations with Form"
 description: Discover how to load data into components and manage mutations using Remix forms.
-heroImage: ../../../public/blog/remix-todo-app/hero.webp
+heroImage: ../../assets/blog/remix-todo-app.webp
 publishedOn: 2024-10-17T00:00:02Z
 tags: [coding, remix]
 ---

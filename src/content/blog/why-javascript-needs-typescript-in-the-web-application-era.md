@@ -1,7 +1,7 @@
 ---
 title: Why JavaScript Needs TypeScript in the Web Application Era
 description: Discover why you should consider TypeScript over JavaScript for your next web application project.
-heroImage: ../../../public/blog/why-javascript-needs-typescript-in-the-web-application-era.webp
+heroImage: ../../assets/blog/why-javascript-needs-typescript-in-the-web-application-era.webp
 publishedOn: 2024-07-27
 tags: [coding, javascript, typescript]
 ---

@@ -1,7 +1,7 @@
 ---
 title: "Remix Todo App: Part 7 - Integrating a Database and Adding Authentication"
 description: Learn how to integrate a database and implement authentication in your Remix Todo App.
-heroImage: ../../../public/blog/remix-todo-app/hero.webp
+heroImage: ../../assets/blog/remix-todo-app.webp
 publishedOn: 2024-11-03
 tags: [coding, remix]
 ---

@@ -1,7 +1,7 @@
 ---
 title: Is Blogging Still Relevant For Programmers?
 description: Discover why the old-school weblog remains useful for developers today.
-heroImage: ../../../public/blog/is-blogging-still-relevant-for-programmers.webp
+heroImage: ../../assets/blog/is-blogging-still-relevant-for-programmers.webp
 publishedOn: 2024-04-17
 tags: [coding, writing]
 ---

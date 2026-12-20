@@ -1,7 +1,7 @@
 ---
 title: What You May Not Know About TypeScript (Part 4)
 description: Explore the hidden depths of TypeScript in this blog series. Discover its lesser obvious details, expanding your understanding.
-heroImage: ../../../public/blog/what-you-may-not-know-about-typescript.webp
+heroImage: ../../assets/blog/what-you-may-not-know-about-typescript.webp
 publishedOn: 2024-05-31
 tags: [coding, typescript]
 ---

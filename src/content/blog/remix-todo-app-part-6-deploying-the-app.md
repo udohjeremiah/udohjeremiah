@@ -1,7 +1,7 @@
 ---
 title: "Remix Todo App: Part 6 - Deploying the App"
 description: Step-by-step guidance on how to deploy your Remix Todo App to production.
-heroImage: ../../../public/blog/remix-todo-app/hero.webp
+heroImage: ../../assets/blog/remix-todo-app.webp
 publishedOn: 2024-10-17T00:00:06Z
 tags: [coding, remix]
 ---

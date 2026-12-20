@@ -1,7 +1,7 @@
 ---
 title: "Remix Todo App: Part 5 - Implementing a Theme Switcher"
 description: Add a theme switcher to your Remix Todo App to support light and dark modes.
-heroImage: ../../../public/blog/remix-todo-app/hero.webp
+heroImage: ../../assets/blog/remix-todo-app.webp
 publishedOn: 2024-10-17T00:00:05Z
 tags: [coding, remix]
 ---

@@ -1,7 +1,7 @@
 ---
 title: How to Convert a Zod Schema to a MongoDB JSON Schema
 description: Learn how to effortlessly transform your Zod schemas into MongoDB-compatible JSON Schemas.
-heroImage: ../../../public/blog/zod-mongo-schema.webp
+heroImage: ../../assets/blog/zod-mongo-schema.webp
 publishedOn: 2025-10-31
 tags: [json schema, mongodb, typescript, zod]
 ---

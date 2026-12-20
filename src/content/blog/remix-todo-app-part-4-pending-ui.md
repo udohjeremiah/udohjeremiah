@@ -1,7 +1,7 @@
 ---
 title: "Remix Todo App: Part 4 - Pending UI"
 description: Improve user experience by adding pending states and implementing network-aware UI feedbacks.
-heroImage: ../../../public/blog/remix-todo-app/hero.webp
+heroImage: ../../assets/blog/remix-todo-app.webp
 publishedOn: 2024-10-17T00:00:04Z
 tags: [coding, remix]
 ---

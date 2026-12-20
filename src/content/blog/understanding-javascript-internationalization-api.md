@@ -1,7 +1,7 @@
 ---
 title: Understanding JavaScript's Internationalization API
 description: A concise guide to mastering JavaScript's Internationalization API for globalized web apps.
-heroImage: ../../../public/blog/understanding-javascript-internationalization-api.webp
+heroImage: ../../assets/blog/understanding-javascript-internationalization-api.webp
 publishedOn: 2024-09-04
 tags: [coding, javascript]
 ---

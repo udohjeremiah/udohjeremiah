@@ -1,13 +1,6 @@
 ---
-import PageHeader from "@components/PageHeader.astro";
-import BaseLayout from "@layouts/BaseLayout.astro";
-
-import fs from "fs";
-import path from "path";
-
-const lastUpdated = fs.statSync(
-  path.resolve(".", "src/pages/colophon.astro"),
-).mtime;
+import PageHeader from "@/components/PageHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
@@ -21,7 +14,6 @@ const lastUpdated = fs.statSync(
         We craft our magic with the tools of those who came before us—every
         spark a gift from their fire.
       `
-      lastUpdated={lastUpdated}
     />
     <div class="space-y-5">
       <p>

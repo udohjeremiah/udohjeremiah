@@ -1,16 +1,16 @@
 ---
-import PageHeader from "@components/PageHeader.astro";
-import books from "@data/books.json";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import books from "@/data/books.json";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 
-import fs from "fs";
-import path from "path";
+const { updatedAt, categories } = books;
+const lastUpdated = new Date(updatedAt);
 
-const allBooks = books
-  .sort((a, b) => a.category.localeCompare(b.category))
+const allBooks = categories
+  .toSorted((a, b) => a.category.localeCompare(b.category))
   .flatMap((group) =>
     group.books
-      .sort((a, b) => a.name.localeCompare(b.name))
+      .toSorted((a, b) => a.name.localeCompare(b.name))
       .map((book) => ({
         ...book,
         category: group.category,
@@ -19,19 +19,10 @@ const allBooks = books
 
 const filterOptions = [
   "All",
-  ...Array.from(new Set(books.map((book) => book.category))).sort(),
+  ...categories.map((group) => group.category).toSorted(),
 ];
 
-const sortOptions = Array.from(
-  new Set(["Category", "Name", "Author", "Page Count"]),
-);
-
-const lastUpdated = new Date(
-  Math.max(
-    fs.statSync(path.resolve(".", "src/pages/readings.astro")).mtime.getTime(),
-    fs.statSync(path.resolve(".", "src/data/books.json")).mtime.getTime(),
-  ),
-);
+const sortOptions = ["Category", "Name", "Author", "Page Count"];
 ---
 
 <BaseLayout title="Readings • Udoh Jeremiah" description="Books I've read">
@@ -61,76 +52,77 @@ const lastUpdated = new Date(
       </p>
     </div>
     <div class="space-y-8">
-      <form
-        class="flex flex-col items-center justify-between gap-4 border-b pb-4 sm:flex-row"
-      >
+      <form class="flex flex-col items-center justify-between gap-4 border-b pb-4 sm:flex-row">
         <div class="flex w-full flex-col gap-2">
-          <label for="filter" class="text-sm">Category</label>
+          <label for="filter" class="text-sm">
+            Category
+          </label>
           <select
             id="filter"
             class="bg-muted w-full rounded border px-3 py-2.5 text-sm"
           >
-            {
-              filterOptions.map((filterOption) => (
-                <option value={filterOption.toLowerCase()}>
-                  {filterOption}
-                </option>
-              ))
-            }
+            {filterOptions.map((filterOption) => (
+              <option value={filterOption.toLowerCase()}>{filterOption}</option>
+            ))}
           </select>
         </div>
         <div class="flex w-full flex-col gap-2">
-          <label for="sort" class="text-sm">Sort By</label>
+          <label for="sort" class="text-sm">
+            Sort By
+          </label>
           <select
             id="sort"
             class="bg-muted w-full rounded border px-3 py-2.5 text-sm"
           >
-            {
-              sortOptions.map((sortOption) => (
-                <option value={sortOption.toLowerCase()}>{sortOption}</option>
-              ))
-            }
+            {sortOptions.map((sortOption) => (
+              <option value={sortOption.toLowerCase()}>{sortOption}</option>
+            ))}
           </select>
         </div>
       </form>
       <ul class="grid grid-cols-1 gap-x-8 ps-0 sm:grid-cols-2 lg:grid-cols-3">
-        {
-          allBooks.map((book) => (
-            <li
-              class="book flex items-center gap-4 border-b-2"
-              data-category={book.category.toLowerCase()}
-              data-name={book.name.toLowerCase()}
-              data-author={book.author.toLowerCase()}
-              data-page-count={book.pageCount}
-            >
-              <img src={book.image} alt={book.name} class="my-8 h-auto w-20" />
-              <div class="line-clamp-2 flex flex-col text-sm uppercase">
-                <span>{book.category}</span>
-                <span class="text-xl font-bold text-balance sm:text-2xl">
-                  {book.name}
-                </span>
-                <span>
-                  {book.author} | {book.pageCount} pages
-                </span>
-              </div>
-            </li>
-          ))
-        }
+        {allBooks.map((book) => (
+          <li
+            class="book flex items-center gap-4 border-b-2"
+            data-category={book.category.toLowerCase()}
+            data-name={book.name.toLowerCase()}
+            data-author={book.author.toLowerCase()}
+            data-page-count={book.pageCount}
+          >
+            <img
+              src={book.image}
+              alt={book.name}
+              loading="lazy"
+              decoding="async"
+              width="80"
+              height="120"
+              class="my-8 h-auto w-20"
+            />
+            <div class="line-clamp-2 flex flex-col text-sm uppercase">
+              <span>{book.category}</span>
+              <span class="text-xl font-bold text-balance sm:text-2xl">
+                {book.name}
+              </span>
+              <span>
+                {book.author} | {book.pageCount} pages
+              </span>
+            </div>
+          </li>
+        ))}
       </ul>
     </div>
   </main>
   <script>
     const filterSelect = document.getElementById("filter") as HTMLSelectElement;
     const sortSelect = document.getElementById("sort") as HTMLSelectElement;
-    const books = document.querySelectorAll(
-      "li.book",
-    ) as NodeListOf<HTMLLIElement>;
+    const books = document.querySelectorAll<HTMLLIElement>("li.book");
 
     function applyFilterSort() {
       const filter = filterSelect.value;
       const sort = sortSelect.value;
       const booksArr = Array.from(books);
-      const booksParent = books[0]?.parentElement as HTMLUListElement;
+      const booksParent = books[0]?.parentElement;
+      if (!booksParent) return;
 
       booksArr.sort((a, b) => {
         if (sort === "name") {
@@ -149,7 +141,7 @@ const lastUpdated = new Date(
 
       booksArr.forEach((book) => {
         const show = filter === "all" || book.dataset.category === filter;
-        book.style.display = show ? "" : "none";
+        book.hidden = !show;
         booksParent.appendChild(book);
       });
     }

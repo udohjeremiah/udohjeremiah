@@ -1,7 +1,7 @@
 ---
 title: Are You Passionately Obsessed With Software Development?
 description: Find out why switching to 'normal life' outside of coding might be tough for you.
-heroImage: ../../../public/blog/are-you-passionately-obsessed-with-software-development.webp
+heroImage: ../../assets/blog/are-you-passionately-obsessed-with-software-development.webp
 publishedOn: 2024-04-23
 tags: [coding, life]
 ---

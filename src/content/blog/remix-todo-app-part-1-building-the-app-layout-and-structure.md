@@ -1,7 +1,7 @@
 ---
 title: "Remix Todo App: Part 1 - Building the App Layout and Structure"
 description: Learn how to set up the layout and structure of your Remix Todo App.
-heroImage: ../../../public/blog/remix-todo-app/hero.webp
+heroImage: ../../assets/blog/remix-todo-app.webp
 publishedOn: 2024-10-17T00:00:01Z
 tags: [coding, remix]
 ---

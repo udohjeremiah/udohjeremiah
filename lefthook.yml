@@ -1,0 +1,23 @@
+pre-commit:
+  commands:
+    format:
+      glob: "*.{js,mjs,cjs,ts,astro,json,css,yaml,yml}"
+      run: pnpm exec prettier --write --ignore-unknown {staged_files}
+      stage_fixed: true
+    lint:
+      run: pnpm lint
+    typecheck:
+      run: pnpm typecheck
+
+prepare-commit-msg:
+  commands:
+    commitizen:
+      interactive: true
+      run: pnpm exec cz --hook
+      env:
+        LEFTHOOK: "0"
+
+commit-msg:
+  commands:
+    commitlint:
+      run: pnpm exec commitlint --edit {1}

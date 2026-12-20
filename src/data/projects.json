@@ -1,106 +1,109 @@
-[
-  {
-    "name": "BloomAbroad AI",
-    "description": "AI-Powered Study Abroad Readiness Platform",
-    "image": "/projects/bloomabroad-ai.webp",
-    "href": "https://bloomabroad.ai",
-    "roles": ["Full-Stack Engineer"],
-    "years": "2026—2026"
-  },
-  {
-    "name": "chat",
-    "description": "My Own Version of WhatsApp",
-    "image": "/projects/chat.webp",
-    "href": "https://chat.udohjeremiah.com",
-    "repositoryHref": "https://github.com/udohjeremiah/chat",
-    "roles": ["Creator", "Developer"],
-    "years": "2025—Present"
-  },
-  {
-    "name": "zod-mongo-schema",
-    "description": "Convert Zod schemas to MongoDB-compatible JSON Schemas effortlessly.",
-    "image": "/projects/zod-mongo-schema.webp",
-    "href": "https://www.npmjs.com/package/zod-mongo-schema",
-    "repositoryHref": "https://github.com/udohjeremiah/zod-mongo-schema",
-    "roles": ["Creator", "Developer"],
-    "years": "2025—Present"
-  },
-  {
-    "name": "Planex",
-    "description": "AI-Powered Exoplanet Detection System",
-    "image": "/projects/planex.webp",
-    "href": "https://planex-nu.vercel.app",
-    "repositoryHref": "https://github.com/udohjeremiah/planex",
-    "roles": ["Creator", "Frontend Developer"],
-    "years": "2025—2025"
-  },
-  {
-    "name": "Heartbeat AI",
-    "description": "AI-Powered Recruitment Assistant",
-    "image": "/projects/heartbeat-ai.webp",
-    "href": "https://heartbeat365.com",
-    "roles": ["Frontend Engineer"],
-    "years": "2025—2025"
-  },
-  {
-    "name": "Todo App",
-    "description": "The first JavaScript todo app in the world that works without JavaScript.",
-    "image": "/projects/todo-app.webp",
-    "href": "https://remix-todo-app-jrhk.onrender.com",
-    "repositoryHref": "https://github.com/udohjeremiah/remix-todo-app",
-    "roles": ["Creator", "Full-Stack Engineer"],
-    "years": "2024—2024"
-  },
-  {
-    "name": "Safe",
-    "description": "A cutting-edge investment platform with a sleek and modern design.",
-    "image": "/projects/safe-green.webp",
-    "href": "https://safe-green.vercel.app",
-    "roles": ["Creator", "Full-Stack Developer"],
-    "years": "2024—2024"
-  },
-  {
-    "name": "E-Commerce Store",
-    "description": "An open-source online store that coexists with its E-commerce CMS project.",
-    "image": "/projects/ecommerce-store.webp",
-    "href": "https://ecommerce-store-olive-gamma.vercel.app",
-    "repositoryHref": "https://github.com/udohjeremiah/ecommerce-store",
-    "roles": ["Creator", "Full-Stack Developer"],
-    "years": "2024—2024"
-  },
-  {
-    "name": "E-Commerce CMS",
-    "description": "An open-source comprehensive content management system (CMS) platform for managing online stores and content.",
-    "image": "/projects/ecommerce-cms.webp",
-    "href": "https://ecommerce-cms-mu.vercel.app",
-    "repositoryHref": "https://github.com/udohjeremiah/ecommerce-cms",
-    "roles": ["Creator", "Full-Stack Developer"],
-    "years": "2024—2024"
-  },
-  {
-    "name": "Photo Album",
-    "description": "An open-source web application for seamlessly organizing and sharing your visual stories.",
-    "image": "/projects/photo-album.webp",
-    "href": "https://photo-album-blond.vercel.app",
-    "repositoryHref": "https://github.com/udohjeremiah/photo-album",
-    "roles": ["Creator", "Full-Stack Developer"],
-    "years": "2024—2024"
-  },
-  {
-    "name": "Eleotrade",
-    "description": "A cutting-edge cryptocurrency brokerage investment platform.",
-    "image": "/projects/eleotrade.webp",
-    "href": "https://eleotrade.vercel.app",
-    "roles": ["Creator", "Full-Stack Developer"],
-    "years": "2024—2024"
-  },
-  {
-    "name": "Examshare",
-    "description": "An open-source project for sharing past examination questions in higher education.",
-    "image": "/projects/examshare.webp",
-    "href": "https://examshare.udohjeremiah.com",
-    "repositoryHref": "https://github.com/udohjeremiah/examshare",
-    "roles": ["Creator", "Full-Stack Engineer"],
-    "years": "2024—2024"
-  }
-]
+{
+  "updatedAt": "2026-10-31",
+  "items": [
+    {
+      "name": "BloomAbroad AI",
+      "description": "AI-Powered Study Abroad Readiness Platform",
+      "image": "bloomabroad-ai.webp",
+      "href": "https://bloomabroad.ai",
+      "roles": ["Full-Stack Engineer"],
+      "years": "2026—2026"
+    },
+    {
+      "name": "chat",
+      "description": "My Own Version of WhatsApp",
+      "image": "chat.webp",
+      "href": "https://chat.udohjeremiah.com",
+      "repositoryHref": "https://github.com/udohjeremiah/chat",
+      "roles": ["Creator", "Developer"],
+      "years": "2025—Present"
+    },
+    {
+      "name": "zod-mongo-schema",
+      "description": "Convert Zod schemas to MongoDB-compatible JSON Schemas effortlessly.",
+      "image": "zod-mongo-schema.webp",
+      "href": "https://www.npmjs.com/package/zod-mongo-schema",
+      "repositoryHref": "https://github.com/udohjeremiah/zod-mongo-schema",
+      "roles": ["Creator", "Developer"],
+      "years": "2025—Present"
+    },
+    {
+      "name": "Planex",
+      "description": "AI-Powered Exoplanet Detection System",
+      "image": "planex.webp",
+      "href": "https://planex-nu.vercel.app",
+      "repositoryHref": "https://github.com/udohjeremiah/planex",
+      "roles": ["Creator", "Frontend Developer"],
+      "years": "2025—2025"
+    },
+    {
+      "name": "Heartbeat AI",
+      "description": "AI-Powered Recruitment Assistant",
+      "image": "heartbeat-ai.webp",
+      "href": "https://heartbeat365.com",
+      "roles": ["Frontend Engineer"],
+      "years": "2025—2025"
+    },
+    {
+      "name": "Todo App",
+      "description": "The first JavaScript todo app in the world that works without JavaScript.",
+      "image": "todo-app.webp",
+      "href": "https://remix-todo-app-jrhk.onrender.com",
+      "repositoryHref": "https://github.com/udohjeremiah/remix-todo-app",
+      "roles": ["Creator", "Full-Stack Engineer"],
+      "years": "2024—2024"
+    },
+    {
+      "name": "Safe",
+      "description": "A cutting-edge investment platform with a sleek and modern design.",
+      "image": "safe-green.webp",
+      "href": "https://safe-green.vercel.app",
+      "roles": ["Creator", "Full-Stack Developer"],
+      "years": "2024—2024"
+    },
+    {
+      "name": "E-Commerce Store",
+      "description": "An open-source online store that coexists with its E-commerce CMS project.",
+      "image": "ecommerce-store.webp",
+      "href": "https://ecommerce-store-olive-gamma.vercel.app",
+      "repositoryHref": "https://github.com/udohjeremiah/ecommerce-store",
+      "roles": ["Creator", "Full-Stack Developer"],
+      "years": "2024—2024"
+    },
+    {
+      "name": "E-Commerce CMS",
+      "description": "An open-source comprehensive content management system (CMS) platform for managing online stores and content.",
+      "image": "ecommerce-cms.webp",
+      "href": "https://ecommerce-cms-mu.vercel.app",
+      "repositoryHref": "https://github.com/udohjeremiah/ecommerce-cms",
+      "roles": ["Creator", "Full-Stack Developer"],
+      "years": "2024—2024"
+    },
+    {
+      "name": "Photo Album",
+      "description": "An open-source web application for seamlessly organizing and sharing your visual stories.",
+      "image": "photo-album.webp",
+      "href": "https://photo-album-blond.vercel.app",
+      "repositoryHref": "https://github.com/udohjeremiah/photo-album",
+      "roles": ["Creator", "Full-Stack Developer"],
+      "years": "2024—2024"
+    },
+    {
+      "name": "Eleotrade",
+      "description": "A cutting-edge cryptocurrency brokerage investment platform.",
+      "image": "eleotrade.webp",
+      "href": "https://eleotrade.vercel.app",
+      "roles": ["Creator", "Full-Stack Developer"],
+      "years": "2024—2024"
+    },
+    {
+      "name": "Examshare",
+      "description": "An open-source project for sharing past examination questions in higher education.",
+      "image": "examshare.webp",
+      "href": "https://examshare.udohjeremiah.com",
+      "repositoryHref": "https://github.com/udohjeremiah/examshare",
+      "roles": ["Creator", "Full-Stack Engineer"],
+      "years": "2024—2024"
+    }
+  ]
+}

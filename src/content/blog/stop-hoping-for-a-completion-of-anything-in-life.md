@@ -1,7 +1,7 @@
 ---
 title: Stop Hoping for a Completion of Anything in Life
 description: The beauty of life lies in our constant struggle to solve the ever-present challenges we face daily.
-heroImage: ../../../public/blog/stop-hoping-for-a-completion-of-anything-in-life.webp
+heroImage: ../../assets/blog/stop-hoping-for-a-completion-of-anything-in-life.webp
 publishedOn: 2024-07-02
 tags: [life]
 ---
