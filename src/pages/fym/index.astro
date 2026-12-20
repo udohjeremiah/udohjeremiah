@@ -1,0 +1,177 @@
+---
+import { Image } from "astro:assets";
+
+import bannerImage from "@/assets/fym/banner.png";
+import NewsletterSignup from "@/components/fym/NewsletterSignup.astro";
+import {
+  FYM_DESCRIPTION,
+  FYM_TITLE,
+  GITHUB_PROFILE_URL,
+  SITE_AUTHOR,
+  SITE_TITLE,
+  X_PROFILE_URL,
+} from "@/constants";
+import FymLayout from "@/layouts/FymLayout.astro";
+import { getFymIssuePath, getPublishedFymIssues } from "@/lib/fym";
+import { formatLongDate, getReadingTime } from "@/utils";
+
+const issues = await getPublishedFymIssues();
+const latestIssue = issues[0];
+const siteUrl = Astro.site ?? "https://udohjeremiah.com";
+const fymUrl = new URL("/fym", siteUrl).toString();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: `${FYM_TITLE} — Weekly newsletter by ${SITE_AUTHOR}`,
+  description: FYM_DESCRIPTION,
+  url: fymUrl,
+  isPartOf: {
+    "@type": "WebSite",
+    name: SITE_TITLE,
+    url: siteUrl.toString(),
+  },
+  author: {
+    "@type": "Person",
+    name: SITE_AUTHOR,
+    url: siteUrl.toString(),
+    sameAs: [GITHUB_PROFILE_URL, X_PROFILE_URL],
+  },
+};
+---
+
+<FymLayout
+  title={`${FYM_TITLE} — Weekly newsletter by ${SITE_AUTHOR}`}
+  description={FYM_DESCRIPTION}
+  jsonLd={jsonLd}
+>
+  <main id="main-content">
+    <section class="fym-border border-b">
+      <div class="mx-auto max-w-7xl px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+        <div class="grid gap-12 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:items-center lg:gap-16">
+          <div>
+            <h1 class="fym-display text-[clamp(3.5rem,8.5vw,7.5rem)] uppercase">
+              Fuck You
+              <br />
+              <span class="font-light italic">Money!</span>
+            </h1>
+
+            <p class="fym-serif mt-7 max-w-xl text-2xl leading-tight text-balance sm:text-3xl">
+              I want FUCK YOU MONEY! Not the fantasy. The actual state of being.
+            </p>
+
+            <div class="fym-serif mt-6 max-w-xl space-y-4 text-lg leading-relaxed">
+              <p>
+                FYM is a financial state that preserves you from the oppressions
+                of society and government.
+              </p>
+              <p>
+                It's a place where nobody can financially coerce you into doing
+                anything you don't want to do. You cannot be easily manipulated,
+                controlled, or forced into submission because you need money.
+              </p>
+              <p>That's FYM.</p>
+              <p>It's not arrogance. Neither is it pride. It's freedom.</p>
+            </div>
+
+            <div class="fym-border mt-8 max-w-xl border-t pt-6">
+              <p class="fym-kicker fym-accent">Why this letter exists</p>
+              <p class="fym-muted mt-3 leading-7">
+                This is not another finance newsletter. It's a public record of
+                the fight. I'm not writing from the finish line. I'm building my
+                way to FYM too, documenting what it actually takes: the money,
+                ownership, investing, and decisions most people avoid. If you
+                want the same freedom, follow along.
+              </p>
+            </div>
+          </div>
+
+          <figure>
+            <div class="fym-border border p-2 sm:p-3">
+              <Image
+                src={bannerImage}
+                alt={`${FYM_TITLE} — weekly newsletter by ${SITE_AUTHOR}`}
+                width={1254}
+                height={1254}
+                loading="eager"
+                class="h-auto w-full"
+              />
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <div class="fym-border border-b">
+      <div class="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:px-14 lg:py-16">
+        <div class="max-w-2xl">
+          <NewsletterSignup
+            location="landing"
+            id="fym-landing-signup"
+            heading="Get the next letter in your inbox."
+            description="Free. One email every Sunday. No nonsense."
+            bordered={false}
+          />
+        </div>
+      </div>
+    </div>
+
+    <section class="fym-border border-b">
+      <div class="mx-auto max-w-7xl px-6 py-16 sm:px-10 lg:px-14 lg:py-24">
+        <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p class="fym-kicker fym-accent">Latest issue</p>
+            <h2 class="fym-display mt-4 text-4xl sm:text-5xl">
+              From the most recent letter.
+            </h2>
+          </div>
+          <a
+            href="/fym/archive"
+            class="fym-kicker fym-muted before:content-none shrink-0 hover:text-[var(--fym-ink)]"
+          >
+            Browse the archive <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        {latestIssue ? (
+          <article class="mt-10">
+            <a
+              href={getFymIssuePath(latestIssue)}
+              class="group fym-border grid gap-6 border-y py-8 before:content-none md:grid-cols-[1fr_auto] md:items-end"
+            >
+              <div>
+                <p class="fym-kicker fym-muted">
+                  <time datetime={latestIssue.data.publishedOn.toISOString()}>
+                    {formatLongDate(latestIssue.data.publishedOn)}
+                  </time>
+                  {" · "}
+                  {getReadingTime(latestIssue.body)} min read
+                </p>
+                <h3 class="fym-display mt-4 max-w-4xl text-4xl text-balance sm:text-5xl lg:text-6xl">
+                  {latestIssue.data.title}
+                </h3>
+                <p class="fym-serif fym-muted mt-5 max-w-3xl text-xl leading-relaxed">
+                  {latestIssue.data.description}
+                </p>
+              </div>
+              <span class="fym-kicker fym-accent inline-flex items-center gap-2 whitespace-nowrap group-hover:text-[var(--fym-ink)]">
+                Read issue <span aria-hidden="true">→</span>
+              </span>
+            </a>
+          </article>
+        ) : (
+          <div class="fym-border fym-surface mt-10 border p-6 sm:p-10">
+            <p class="fym-kicker fym-accent">No issues published yet</p>
+            <h3 class="fym-display mt-3 text-3xl sm:text-4xl">
+              The first letter is on its way.
+            </h3>
+            <p class="fym-muted mt-4 max-w-xl leading-7">
+              Issues will appear here as they're published. Subscribe above and
+              you'll get the first one in your inbox.
+            </p>
+          </div>
+        )}
+      </div>
+    </section>
+  </main>
+</FymLayout>

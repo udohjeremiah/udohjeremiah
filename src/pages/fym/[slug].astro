@@ -1,0 +1,24 @@
+---
+import { type CollectionEntry, render } from "astro:content";
+
+import FymIssueLayout from "@/layouts/FymIssueLayout.astro";
+import { getPublishedFymIssues } from "@/lib/fym";
+
+export async function getStaticPaths() {
+  const issues = await getPublishedFymIssues();
+
+  return issues.map((issue) => ({
+    params: { slug: issue.id },
+    props: issue,
+  }));
+}
+
+type Props = CollectionEntry<"fym">;
+
+const issue = Astro.props;
+const { Content } = await render(issue);
+---
+
+<FymIssueLayout {...issue.data} body={issue.body}>
+  <Content />
+</FymIssueLayout>

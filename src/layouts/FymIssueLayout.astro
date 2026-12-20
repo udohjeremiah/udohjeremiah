@@ -1,0 +1,158 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import ogImage from "@/assets/fym/og.png";
+import NewsletterSignup from "@/components/fym/NewsletterSignup.astro";
+import {
+  FYM_TITLE,
+  GITHUB_PROFILE_URL,
+  SITE_AUTHOR,
+  X_PROFILE_URL,
+} from "@/constants";
+import FymLayout from "@/layouts/FymLayout.astro";
+import { formatLongDate, getReadingTime } from "@/utils";
+
+type Props = CollectionEntry<"fym">["data"] & {
+  body?: string | undefined;
+  children: unknown;
+};
+
+const { title, description, publishedOn, updatedOn, body } = Astro.props;
+const readingTime = getReadingTime(body);
+const siteUrl = Astro.site ?? "https://udohjeremiah.com";
+const fymUrl = new URL("/fym", siteUrl).toString();
+const issueUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: title,
+  description,
+  image: [new URL(ogImage.src, siteUrl).toString()],
+  datePublished: publishedOn.toISOString(),
+  ...(updatedOn && { dateModified: updatedOn.toISOString() }),
+  author: {
+    "@type": "Person",
+    name: SITE_AUTHOR,
+    url: siteUrl.toString(),
+    sameAs: [GITHUB_PROFILE_URL, X_PROFILE_URL],
+  },
+  publisher: {
+    "@type": "Organization",
+    name: FYM_TITLE,
+    url: fymUrl,
+  },
+  mainEntityOfPage: {
+    "@type": "WebPage",
+    "@id": issueUrl,
+  },
+  isPartOf: {
+    "@type": "Periodical",
+    name: FYM_TITLE,
+    url: fymUrl,
+  },
+};
+---
+
+<FymLayout
+  title={`${title} • ${FYM_TITLE}`}
+  description={description}
+  type="article"
+  publishedTime={publishedOn}
+  modifiedTime={updatedOn}
+  jsonLd={jsonLd}
+>
+  <main id="main-content">
+    <article>
+      <header class="fym-border border-b">
+        <div class="mx-auto max-w-4xl px-6 py-10 sm:px-10 sm:py-14 lg:px-0">
+          <a
+            href="/fym/archive"
+            class="fym-kicker fym-muted before:content-none hover:text-[var(--fym-ink)]"
+          >
+            <span aria-hidden="true">←</span> Back to archive
+          </a>
+
+          <div class="fym-kicker fym-muted mt-8 flex flex-wrap items-center gap-x-3 gap-y-2">
+            <time datetime={publishedOn.toISOString()}>
+              {formatLongDate(publishedOn)}
+            </time>
+            <span aria-hidden="true">·</span>
+            <span>{readingTime} min read</span>
+            <span aria-hidden="true">·</span>
+            <span>By {SITE_AUTHOR}</span>
+          </div>
+
+          <h1 class="fym-display mt-5 text-[clamp(2.75rem,6vw,5rem)] text-balance">
+            {title}
+          </h1>
+          <p class="fym-serif fym-muted mt-5 max-w-2xl text-xl leading-relaxed text-pretty sm:text-2xl">
+            {description}
+          </p>
+
+          {updatedOn && (
+            <p class="fym-kicker fym-muted mt-6">
+              Updated{" "}
+              <time datetime={updatedOn.toISOString()}>
+                {formatLongDate(updatedOn)}
+              </time>
+            </p>
+          )}
+        </div>
+      </header>
+
+      <div class="mx-auto max-w-4xl px-6 py-12 sm:px-10 sm:py-16 lg:px-0">
+        <div class="fym-prose">
+          <slot />
+        </div>
+      </div>
+
+      <footer class="fym-border border-t">
+        <div class="mx-auto max-w-4xl px-6 py-10 sm:px-10 lg:px-0">
+          <div class="border-s-2 border-s-[var(--fym-accent)] ps-5">
+            <p class="fym-kicker fym-accent">Written by</p>
+            <p class="fym-display mt-2 text-2xl">{SITE_AUTHOR}</p>
+            <p class="fym-muted mt-2 max-w-xl leading-7">
+              Udoh Jeremiah writes FYM about money, ownership, and the freedom
+              to choose your own terms.
+              <a href="/about" class="fym-link">
+                More about Udoh
+              </a>
+              .
+            </p>
+          </div>
+
+          <div class="mt-10 max-w-xl">
+            <NewsletterSignup
+              location="issue"
+              id="fym-issue-signup"
+              heading="Enjoyed this issue?"
+              description="Free. One email every Sunday. No nonsense."
+            />
+          </div>
+
+          <div class="fym-border fym-kicker mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t pt-6">
+            <a
+              href="/fym/archive"
+              class="fym-muted before:content-none hover:text-[var(--fym-ink)]"
+            >
+              ← All issues
+            </a>
+            <a
+              href="/fym"
+              class="fym-muted before:content-none hover:text-[var(--fym-ink)]"
+            >
+              FYM home
+            </a>
+            <a
+              href="/fym/rss.xml"
+              class="fym-muted before:content-none hover:text-[var(--fym-ink)]"
+            >
+              RSS
+            </a>
+          </div>
+        </div>
+      </footer>
+    </article>
+  </main>
+</FymLayout>

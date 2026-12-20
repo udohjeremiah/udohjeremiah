@@ -1,0 +1,60 @@
+---
+import type { ImageMetadata } from "astro";
+
+import "@fontsource-variable/geist";
+import "@fontsource-variable/geist-mono";
+import "@fontsource-variable/newsreader";
+import "@fontsource-variable/newsreader/wght-italic.css";
+
+import ogImage from "@/assets/fym/og.png";
+import BaseHead from "@/components/BaseHead.astro";
+import FymFooter from "@/components/fym/FymFooter.astro";
+import FymHeader from "@/components/fym/FymHeader.astro";
+import { FYM_DESCRIPTION, FYM_TITLE } from "@/constants";
+import "@/styles/global.css";
+import "@/styles/fym.css";
+
+interface Props {
+  title?: string | undefined;
+  description?: string | undefined;
+  image?: ImageMetadata | undefined;
+  type?: "website" | "article" | undefined;
+  publishedTime?: Date | undefined;
+  modifiedTime?: Date | undefined;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[] | undefined;
+}
+
+const {
+  title = FYM_TITLE,
+  description = FYM_DESCRIPTION,
+  image = ogImage,
+  type = "website",
+  publishedTime,
+  modifiedTime,
+  jsonLd,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-GB">
+  <BaseHead
+    title={title}
+    description={description}
+    image={image}
+    type={type}
+    siteName={FYM_TITLE}
+    rssTitle={FYM_TITLE}
+    rssHref="/fym/rss.xml"
+    publishedTime={publishedTime}
+    modifiedTime={modifiedTime}
+    jsonLd={jsonLd}
+  />
+  <body class="fym-body">
+    <a href="#main-content" class="fym-skip-link">
+      Skip to content
+    </a>
+    <FymHeader />
+    <slot />
+    <FymFooter />
+  </body>
+</html>

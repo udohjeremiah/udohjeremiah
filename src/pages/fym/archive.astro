@@ -1,0 +1,124 @@
+---
+import NewsletterSignup from "@/components/fym/NewsletterSignup.astro";
+import { FYM_DESCRIPTION, FYM_TITLE } from "@/constants";
+import FymLayout from "@/layouts/FymLayout.astro";
+import { getFymIssuePath, getPublishedFymIssues } from "@/lib/fym";
+import { formatLongDate, getReadingTime } from "@/utils";
+
+const issues = await getPublishedFymIssues();
+---
+
+<FymLayout
+  title={`Archive • ${FYM_TITLE}`}
+  description={`Every published issue of ${FYM_TITLE}. ${FYM_DESCRIPTION}`}
+>
+  <main id="main-content">
+    <section class="fym-border border-b">
+      <div class="mx-auto max-w-7xl px-6 py-12 sm:px-10 sm:py-16 lg:px-14 lg:py-20">
+        <a
+          href="/fym"
+          class="fym-kicker fym-muted before:content-none hover:text-[var(--fym-ink)]"
+        >
+          <span aria-hidden="true">←</span> FYM home
+        </a>
+
+        <div class="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p class="fym-kicker fym-accent">The archive</p>
+            <h1 class="fym-display mt-3 text-[clamp(3rem,7vw,6rem)]">
+              Every letter.
+            </h1>
+            <p class="fym-serif fym-muted mt-5 max-w-2xl text-xl leading-relaxed">
+              A weekly letter on money, ownership, investing, and financial
+              independence.
+            </p>
+          </div>
+          <p class="fym-kicker fym-muted shrink-0">
+            {issues.length} {issues.length === 1 ? "issue" : "issues"}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="mx-auto max-w-7xl px-6 py-12 sm:px-10 lg:px-14 lg:py-20">
+        {issues.length > 0 ? (
+          <ol class="fym-border border-t">
+            {issues.map((issue) => (
+              <li class="fym-border border-b">
+                <article class="grid gap-4 py-8 sm:grid-cols-[10rem_1fr] sm:gap-8 lg:grid-cols-[12rem_1fr]">
+                  <div class="fym-kicker fym-muted pt-1">
+                    <time datetime={issue.data.publishedOn.toISOString()}>
+                      {formatLongDate(issue.data.publishedOn)}
+                    </time>
+                    <span class="mt-2 block">
+                      {getReadingTime(issue.body)} min read
+                    </span>
+                  </div>
+                  <div>
+                    <h2 class="fym-display text-3xl text-balance sm:text-4xl">
+                      <a
+                        href={getFymIssuePath(issue)}
+                        class="before:content-none hover:text-[var(--fym-accent)]"
+                      >
+                        {issue.data.title}
+                      </a>
+                    </h2>
+                    <p class="fym-serif fym-muted mt-3 max-w-3xl text-lg leading-relaxed">
+                      {issue.data.description}
+                    </p>
+                    <a
+                      href={getFymIssuePath(issue)}
+                      class="fym-kicker fym-accent before:content-none mt-4 inline-flex items-center gap-2 hover:text-[var(--fym-ink)]"
+                    >
+                      Read issue <span aria-hidden="true">→</span>
+                    </a>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <div class="fym-border fym-surface border p-6 sm:p-10">
+            <p class="fym-kicker fym-accent">No issues yet</p>
+            <h2 class="fym-display mt-3 text-3xl sm:text-4xl">
+              The first letter is on its way.
+            </h2>
+            <p class="fym-muted mt-4 max-w-xl leading-7">
+              Published issues will appear here in reverse chronological order.
+              Subscribe below and you'll get the first one when it lands.
+            </p>
+            <div class="mt-8 max-w-xl">
+              <NewsletterSignup
+                location="archive"
+                id="fym-archive-empty-signup"
+                heading="Be there for the first issue."
+                description="Free. One email every Sunday. No nonsense."
+              />
+            </div>
+          </div>
+        )}
+
+        {issues.length > 0 && (
+          <div class="mt-12 max-w-xl">
+            <NewsletterSignup
+              location="archive"
+              id="fym-archive-signup"
+              heading="Never miss an issue."
+              description="Free. One email every Sunday. No nonsense."
+            />
+          </div>
+        )}
+
+        <div class="fym-border mt-10 border-t pt-6">
+          <a
+            href="/fym"
+            class="fym-kicker fym-muted before:content-none hover:text-[var(--fym-ink)]"
+          >
+            <span aria-hidden="true">←</span> Back to {FYM_TITLE}
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</FymLayout>
