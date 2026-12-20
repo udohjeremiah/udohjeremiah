@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+
+import logoImage from "@/assets/fym/logo.png";
+import { FYM_TITLE } from "@/constants";
+
+const { pathname } = Astro.url;
+const isArchive =
+  pathname === "/fym/archive" || pathname.startsWith("/fym/archive/");
+---
+
+<header class="fym-border border-b">
+  <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-6 py-5 sm:px-10 lg:px-14">
+    <a
+      href="/fym"
+      class="before:content-none flex items-center gap-3"
+      aria-label={`${FYM_TITLE} home`}
+    >
+      <Image
+        src={logoImage}
+        alt=""
+        width={48}
+        height={48}
+        class="fym-border size-11 border object-cover sm:size-12"
+      />
+    </a>
+
+    <nav aria-label="FYM navigation" class="flex items-center gap-3 sm:gap-6">
+      <a
+        href="/fym/archive"
+        aria-current={isArchive ? "page" : undefined}
+        class:list={[
+          "fym-kicker before:content-none",
+          isArchive ? "fym-ink" : "fym-muted hover:text-[var(--fym-ink)]",
+        ]}
+      >
+        Archive
+      </a>
+      <a
+        href="/fym/rss.xml"
+        class="fym-kicker fym-muted before:content-none hover:text-[var(--fym-ink)]"
+      >
+        RSS
+      </a>
+    </nav>
+  </div>
+</header>

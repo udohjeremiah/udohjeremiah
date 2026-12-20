@@ -1,0 +1,33 @@
+---
+import { NAV_SOCIAL_LINKS, SITE_AUTHOR } from "@/constants";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="fym-border border-t">
+  <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-14">
+    <p class="fym-kicker fym-muted">
+      &copy; {year}{" "}
+      <a href="/" class="fym-link">
+        {SITE_AUTHOR}
+      </a>
+    </p>
+
+    <ul
+      class="flex flex-wrap items-center gap-x-5 gap-y-2"
+      aria-label="Social links"
+    >
+      {NAV_SOCIAL_LINKS.map((socialLink) => (
+        <li>
+          <a
+            href={socialLink.href}
+            class="fym-kicker fym-muted fym-link"
+            rel="me"
+          >
+            {socialLink.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</footer>

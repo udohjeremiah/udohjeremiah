@@ -1,0 +1,48 @@
+---
+interface Props {
+  location: "landing" | "archive" | "issue";
+  id?: string;
+  heading?: string;
+  description?: string;
+  bordered?: boolean;
+}
+
+const {
+  location,
+  id = "fym-signup",
+  heading = "Get the next letter in your inbox.",
+  description = "Free. One email every Sunday. No nonsense.",
+  bordered = true,
+} = Astro.props;
+
+const headingId = `${id}-heading`;
+---
+
+<section
+  aria-labelledby={headingId}
+  data-location={location}
+  class:list={["py-6", bordered && "fym-border border-y"]}
+>
+  <div class="flex flex-col gap-5">
+    <div>
+      <p class="fym-kicker fym-accent">FUCK YOU MONEY!</p>
+      <h2 id={headingId} class="fym-display mt-2 text-2xl sm:text-3xl">
+        {heading}
+      </h2>
+      <p class="mt-2 text-sm leading-6 fym-muted">{description}</p>
+    </div>
+
+    <div class="fym-kit-form">
+      <script
+        is:inline
+        async
+        data-uid="aa86dec813"
+        src="https://udoh-jeremiah.kit.com/aa86dec813/index.js"
+      ></script>
+    </div>
+    <p class="text-sm leading-6 fym-muted">
+      By subscribing, you'll receive FUCK YOU MONEY! by email. Unsubscribe
+      anytime.
+    </p>
+  </div>
+</section>

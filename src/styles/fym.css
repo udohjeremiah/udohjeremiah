@@ -1,0 +1,276 @@
+.fym-body {
+  --fym-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+  --fym-display: "Newsreader Variable", ui-serif, Georgia, serif;
+  --fym-ui: "Geist Variable", sans-serif;
+  --fym-mono: "Geist Mono Variable", monospace;
+
+  --fym-ink: var(--color-foreground);
+  --fym-muted: var(--color-muted-foreground);
+  --fym-accent: #315c40;
+  --fym-accent-soft: color-mix(in srgb, var(--fym-accent) 12%, transparent);
+  --fym-rule: color-mix(in srgb, var(--fym-ink) 22%, transparent);
+  --fym-surface: color-mix(in srgb, var(--fym-ink) 4%, var(--color-background));
+  --fym-code-bg: color-mix(in srgb, var(--color-muted) 45%, transparent);
+
+  background-color: var(--color-background);
+  color: var(--fym-ink);
+  font-family: var(--fym-ui);
+}
+
+.dark .fym-body {
+  --fym-accent: #a3bea1;
+  --fym-surface: color-mix(in srgb, var(--fym-ink) 6%, var(--color-background));
+  --fym-code-bg: color-mix(in srgb, var(--color-muted) 55%, transparent);
+}
+
+.fym-display {
+  font-family: var(--fym-display);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
+}
+
+.fym-serif {
+  font-family: var(--fym-serif);
+}
+
+.fym-kicker {
+  font-family: var(--fym-mono);
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.fym-ink {
+  color: var(--fym-ink);
+}
+
+.fym-muted {
+  color: var(--fym-muted);
+}
+
+.fym-accent {
+  color: var(--fym-accent);
+}
+
+.fym-border {
+  border-color: var(--fym-rule);
+}
+
+.fym-surface {
+  background-color: var(--fym-surface);
+}
+
+.fym-skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background-color: var(--fym-ink);
+  color: var(--color-background);
+  font-family: var(--fym-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transform: translateY(-200%);
+  transition: transform 0.2s ease;
+}
+
+.fym-skip-link:focus {
+  transform: translateY(0);
+}
+
+.fym-skip-link::before {
+  content: none;
+}
+
+.fym-body :focus-visible {
+  outline: 2px solid var(--fym-accent);
+  outline-offset: 4px;
+}
+
+.fym-body a.fym-link::before {
+  content: none;
+}
+
+.fym-body a.fym-link {
+  text-decoration: underline;
+  text-decoration-color: var(--fym-rule);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: text-decoration-color 0.2s ease;
+}
+
+.fym-body a.fym-link:hover {
+  text-decoration-color: var(--fym-accent);
+}
+
+.fym-prose {
+  max-width: 68ch;
+  font-family: var(--fym-serif);
+  font-size: clamp(1.125rem, 1rem + 0.35vw, 1.3125rem);
+  line-height: 1.72;
+  color: var(--fym-ink);
+}
+
+.fym-prose > :first-child {
+  margin-top: 0;
+}
+
+.fym-prose > :last-child {
+  margin-bottom: 0;
+}
+
+.fym-prose p,
+.fym-prose ul,
+.fym-prose ol,
+.fym-prose blockquote,
+.fym-prose figure,
+.fym-prose table,
+.fym-prose > pre {
+  margin-block: 1.5em;
+}
+
+.fym-prose h2,
+.fym-prose h3,
+.fym-prose h4 {
+  font-family: var(--fym-display);
+  font-weight: 500;
+  color: var(--fym-ink);
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.fym-prose h2 {
+  margin-top: 2.5em;
+  margin-bottom: 0.55em;
+  font-size: clamp(1.9rem, 1.45rem + 1.4vw, 2.65rem);
+}
+
+.fym-prose h3 {
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+  font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.85rem);
+}
+
+.fym-prose h4 {
+  margin-top: 1.75em;
+  margin-bottom: 0.45em;
+  font-family: var(--fym-ui);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.fym-prose p {
+  text-wrap: pretty;
+}
+
+.fym-prose strong {
+  font-weight: 650;
+}
+
+.fym-prose em {
+  font-style: italic;
+}
+
+.fym-prose a {
+  color: var(--fym-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--fym-accent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s ease;
+}
+
+.fym-prose a::before {
+  content: none;
+}
+
+.fym-prose a:hover {
+  color: var(--fym-accent);
+}
+
+.fym-prose h2 a,
+.fym-prose h3 a,
+.fym-prose h4 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.fym-prose h2 a::before,
+.fym-prose h3 a::before,
+.fym-prose h4 a::before {
+  content: none;
+}
+
+.fym-prose blockquote {
+  border-inline-start: 2px solid var(--fym-accent);
+  padding-inline-start: 1.5rem;
+  font-size: 1.2em;
+  font-style: italic;
+  line-height: 1.55;
+}
+
+.fym-prose blockquote p {
+  margin-block: 0.75em;
+}
+
+.fym-prose ul,
+.fym-prose ol {
+  padding-inline-start: 1.3em;
+}
+
+.fym-prose li {
+  margin-block: 0.5em;
+  padding-inline-start: 0.35em;
+}
+
+.fym-prose li::marker {
+  color: var(--fym-accent);
+}
+
+.fym-prose hr {
+  margin-block: 2.5em;
+  border: 0;
+  border-top: 1px solid var(--fym-rule);
+}
+
+.fym-prose :not(pre) > code {
+  padding: 0.15em 0.35em;
+  border-radius: 0.25rem;
+  background-color: var(--fym-code-bg);
+  font-family: var(--fym-mono);
+  font-size: 0.82em;
+  overflow-wrap: break-word;
+}
+
+.fym-prose > pre {
+  padding: 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--fym-rule);
+  background-color: var(--fym-surface);
+  font-family: var(--fym-mono);
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.fym-prose .expressive-code {
+  margin-block: 2em;
+}
+
+.fym-prose img {
+  width: 100%;
+  height: auto;
+}
+
+.fym-prose figcaption {
+  margin-top: 0.5em;
+  color: var(--fym-muted);
+  font-family: var(--fym-ui);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}

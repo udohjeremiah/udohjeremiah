@@ -52,4 +52,15 @@ const notes = defineCollection({
   }),
 });
 
-export const collections = { blog, notes };
+const fym = defineCollection({
+  loader: glob({ base: "./src/content/fym", pattern: "**/*.{md,mdx}" }),
+  schema: z.object({
+    title: z.string().min(1),
+    description: z.string().min(1),
+    publishedOn: z.coerce.date(),
+    updatedOn: z.coerce.date().optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, notes, fym };

@@ -10,10 +10,16 @@ import {
 } from "@/constants";
 
 interface Props {
-  title?: string;
-  description?: string;
-  image?: ImageMetadata;
-  type?: "website" | "article";
+  title?: string | undefined;
+  description?: string | undefined;
+  image?: ImageMetadata | undefined;
+  type?: "website" | "article" | undefined;
+  siteName?: string | undefined;
+  rssTitle?: string | undefined;
+  rssHref?: string | undefined;
+  publishedTime?: Date | undefined;
+  modifiedTime?: Date | undefined;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[] | undefined;
 }
 
 const {
@@ -21,12 +27,22 @@ const {
   description = SITE_DESCRIPTION,
   image = opengraphImage,
   type = "website",
+  siteName = SITE_TITLE,
+  rssTitle = SITE_TITLE,
+  rssHref = "/rss.xml",
+  publishedTime,
+  modifiedTime,
+  jsonLd,
 } = Astro.props;
 
 const siteUrl = Astro.site ?? Astro.url;
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
 const imageUrl = new URL(image.src, siteUrl);
+const rssUrl = new URL(rssHref, siteUrl);
 const twitterHandle = new URL(X_PROFILE_URL).pathname.slice(1);
+const serializedJsonLd = jsonLd
+  ? JSON.stringify(jsonLd).replace(/</g, "\\u003c")
+  : undefined;
 ---
 
 <head>
@@ -84,12 +100,27 @@ const twitterHandle = new URL(X_PROFILE_URL).pathname.slice(1);
   />
   <link rel="manifest" href="/site.webmanifest" />
   <meta property="og:type" content={type} />
-  <meta property="og:site_name" content={SITE_TITLE} />
+  <meta property="og:site_name" content={siteName} />
   <meta property="og:url" content={canonicalUrl} />
   <meta property="og:title" content={title} />
   <meta property="og:description" content={description} />
   <meta property="og:image" content={imageUrl} />
   <meta property="og:image:alt" content={title} />
+  {type === "article" && publishedTime && (
+    <meta
+      property="article:published_time"
+      content={publishedTime.toISOString()}
+    />
+  )}
+  {type === "article" && modifiedTime && (
+    <meta
+      property="article:modified_time"
+      content={modifiedTime.toISOString()}
+    />
+  )}
+  {type === "article" && (
+    <meta property="article:author" content={SITE_AUTHOR} />
+  )}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content={canonicalUrl} />
   <meta name="twitter:title" content={title} />
@@ -101,9 +132,12 @@ const twitterHandle = new URL(X_PROFILE_URL).pathname.slice(1);
   <link
     rel="alternate"
     type="application/rss+xml"
-    title={SITE_TITLE}
-    href={new URL("rss.xml", siteUrl)}
+    title={rssTitle}
+    href={rssUrl}
   />
   <meta name="format-detection" content="telephone=no, email=no, address=no" />
+  {serializedJsonLd && (
+    <script type="application/ld+json" set:html={serializedJsonLd} />
+  )}
   <slot />
 </head>
