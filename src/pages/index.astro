@@ -1,23 +1,26 @@
 ---
-import BaseLayout from "@layouts/BaseLayout.astro";
-
-import projects from "@data/projects.json";
 import { getCollection } from "astro:content";
-import { SITE_MAIL } from "src/constants";
-import { formatDateTime } from "src/utils";
 
-const selectedProjects = projects.slice(0, 4);
+import { SITE_MAIL } from "@/constants";
+import projects from "@/data/projects.json";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatDateTime } from "@/utils";
+
+const selectedProjects = projects.items.slice(0, 4);
 
 const selectedWritings = (await getCollection("blog"))
-  .sort((a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime())
+  .toSorted(
+    (a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime(),
+  )
   .slice(0, 4);
 ---
 
 <BaseLayout title="Home • Udoh Jeremiah">
   <main class="flex-1">
-    <section
-      class="flex h-[calc(100vh-4rem)] flex-col justify-center gap-16 px-8 py-20 text-3xl md:h-[calc(100vh-6rem)] md:text-5xl lg:px-20"
-    >
+    <h1 class="sr-only">
+      Udoh Jeremiah — Software Engineer, Speaker, and Writer
+    </h1>
+    <section class="flex h-[calc(100dvh-4rem)] flex-col justify-center gap-16 px-8 py-20 text-3xl md:h-[calc(100dvh-6rem)] md:text-5xl lg:px-20">
       <p>Hello 👋</p>
       <p>
         It's a miracle 💥 you're here! Out of billions of corners on the
@@ -26,12 +29,8 @@ const selectedWritings = (await getCollection("blog"))
       <p>Let me introduce myself 🤖...</p>
     </section>
 
-    <section
-      class="bg-foreground text-background space-y-16 px-8 py-20 lg:px-20"
-    >
-      <div
-        class="flex flex-col gap-16 md:flex md:items-center md:justify-center md:text-center"
-      >
+    <section class="bg-foreground text-background space-y-16 px-8 py-20 lg:px-20">
+      <div class="flex flex-col gap-16 md:flex md:items-center md:justify-center md:text-center">
         <hgroup class="space-y-4">
           <h2 class="text-3xl font-bold md:text-5xl lg:text-6xl">
             Software Engineer 👨‍💻
@@ -39,10 +38,10 @@ const selectedWritings = (await getCollection("blog"))
           <div class="flex flex-col items-center">
             <span class="border-background/20 w-2/5 self-start border-t"></span>
             <p class="py-4 text-center text-sm font-light tracking-widest">
-              <q
-                >Software is a great combination between artistry and
-                engineering.</q
-              >
+              <q>
+                Software is a great combination between artistry and
+                engineering.
+              </q>
               <span class="whitespace-nowrap">— Bill Gates</span>
             </p>
             <span class="border-background/20 w-2/5 self-end border-t"></span>
@@ -53,34 +52,30 @@ const selectedWritings = (await getCollection("blog"))
           interfaces that help people succeed and remain productive.
         </p>
       </div>
-      <div
-        class="grid grid-cols-1 items-baseline space-y-4 uppercase md:grid-cols-2"
-      >
+      <div class="grid grid-cols-1 items-baseline space-y-4 uppercase md:grid-cols-2">
         <h3>Smattering of past projects</h3>
         <ul class="flex flex-col">
-          {
-            selectedProjects.map((project) => (
-              <li>
-                <a
-                  href={project.href}
-                  class="flex items-center justify-between gap-4 py-8 font-light tracking-wider"
-                >
-                  <div class="flex flex-col flex-wrap gap-2 lg:flex-row lg:items-center">
-                    <span class="text-2xl">{project.name}</span>
-                    <span class="text-sm">
-                      •{" "}
-                      {project.roles.length === 1
-                        ? project.roles[0]
-                        : project.roles.slice(0, -1).join(", ") +
-                          " & " +
-                          project.roles.at(-1)}
-                    </span>
-                  </div>
-                  <span class="text-3xl">&rarr;</span>
-                </a>
-              </li>
-            ))
-          }
+          {selectedProjects.map((project) => (
+            <li>
+              <a
+                href={project.href}
+                class="flex items-center justify-between gap-4 py-8 font-light tracking-wider"
+              >
+                <div class="flex flex-col flex-wrap gap-2 lg:flex-row lg:items-center">
+                  <span class="text-2xl">{project.name}</span>
+                  <span class="text-sm">
+                    •{" "}
+                    {project.roles.length === 1
+                      ? project.roles[0]
+                      : project.roles.slice(0, -1).join(", ") +
+                        " & " +
+                        project.roles.at(-1)}
+                  </span>
+                </div>
+                <span class="text-3xl">&rarr;</span>
+              </a>
+            </li>
+          ))}
         </ul>
         <a
           href="/work"
@@ -92,18 +87,16 @@ const selectedWritings = (await getCollection("blog"))
     </section>
 
     <section class="space-y-16 px-8 py-20 lg:px-20">
-      <div
-        class="flex flex-col gap-16 md:flex md:items-center md:justify-center md:text-center"
-      >
+      <div class="flex flex-col gap-16 md:flex md:items-center md:justify-center md:text-center">
         <hgroup class="space-y-4">
           <h2 class="text-3xl font-bold md:text-5xl lg:text-6xl">Speaker 🗣️</h2>
           <div class="flex flex-col items-center">
             <span class="border-foreground/20 w-2/5 self-start border-t"></span>
             <p class="py-4 text-center text-sm font-light tracking-widest">
-              <q
-                >There's no greater agony than bearing an untold story inside
-                you.</q
-              >
+              <q>
+                There's no greater agony than bearing an untold story inside
+                you.
+              </q>
               <span class="whitespace-nowrap">— Maya Angelou</span>
             </p>
             <span class="border-foreground/20 w-2/5 self-end border-t"></span>
@@ -114,23 +107,10 @@ const selectedWritings = (await getCollection("blog"))
           others and empower them to live their best lives.
         </p>
       </div>
-      <div
-        class="grid grid-cols-1 items-baseline space-y-4 uppercase md:grid-cols-2"
-      >
-        <h3>Smattering of past speeches</h3>
-        <ul></ul>
-        <a href="/" class="flex w-max items-center gap-2 text-2xl font-light">
-          SEE ALL <span class="text-3xl">&rarr;</span>
-        </a>
-      </div>
     </section>
 
-    <section
-      class="bg-foreground text-background space-y-16 px-8 py-20 lg:px-20"
-    >
-      <div
-        class="flex flex-col gap-16 md:flex md:items-center md:justify-center md:text-center"
-      >
+    <section class="bg-foreground text-background space-y-16 px-8 py-20 lg:px-20">
+      <div class="flex flex-col gap-16 md:flex md:items-center md:justify-center md:text-center">
         <hgroup class="space-y-4">
           <h2 class="text-3xl font-bold md:text-5xl lg:text-6xl">Writer ✍️</h2>
           <div class="flex flex-col items-center">
@@ -148,34 +128,30 @@ const selectedWritings = (await getCollection("blog"))
           useful.
         </p>
       </div>
-      <div
-        class="grid grid-cols-1 items-baseline space-y-4 uppercase md:grid-cols-2"
-      >
+      <div class="grid grid-cols-1 items-baseline space-y-4 uppercase md:grid-cols-2">
         <h3>Smattering of past writings</h3>
         <ul class="flex flex-col">
-          {
-            selectedWritings.map((writing) => (
-              <li>
-                <a
-                  href={`blog/${writing.id}`}
-                  class="grid grid-cols-[1fr_auto] items-center gap-4 py-8 font-light md:gap-10"
-                >
-                  <div class="flex flex-col gap-2">
-                    <span class="line-clamp-2 text-xl tracking-wider whitespace-normal">
-                      {writing.data.title}
-                    </span>
-                    <time
-                      datetime={writing.data.publishedOn.toISOString()}
-                      class="font-mono"
-                    >
-                      {formatDateTime(writing.data.publishedOn)}
-                    </time>
-                  </div>
-                  <span class="text-3xl">&rarr;</span>
-                </a>
-              </li>
-            ))
-          }
+          {selectedWritings.map((writing) => (
+            <li>
+              <a
+                href={`/blog/${writing.id}`}
+                class="grid grid-cols-[1fr_auto] items-center gap-4 py-8 font-light md:gap-10"
+              >
+                <div class="flex flex-col gap-2">
+                  <span class="line-clamp-2 text-xl tracking-wider whitespace-normal">
+                    {writing.data.title}
+                  </span>
+                  <time
+                    datetime={writing.data.publishedOn.toISOString()}
+                    class="font-mono"
+                  >
+                    {formatDateTime(writing.data.publishedOn)}
+                  </time>
+                </div>
+                <span class="text-3xl">&rarr;</span>
+              </a>
+            </li>
+          ))}
         </ul>
         <a
           href="/blog"
@@ -187,9 +163,7 @@ const selectedWritings = (await getCollection("blog"))
     </section>
 
     <section class="px-8 py-20 lg:px-20">
-      <div
-        class="flex flex-col gap-16 md:flex md:items-center md:justify-center md:text-center"
-      >
+      <div class="flex flex-col gap-16 md:flex md:items-center md:justify-center md:text-center">
         <hgroup class="space-y-4">
           <h2 class="text-3xl font-bold md:text-5xl lg:text-6xl">
             All in all 🧍‍♂️
@@ -213,9 +187,7 @@ const selectedWritings = (await getCollection("blog"))
     </section>
 
     <section class="bg-foreground text-background px-8 py-20 lg:px-20">
-      <div
-        class="flex flex-col gap-16 md:flex md:items-center md:justify-center md:text-center"
-      >
+      <div class="flex flex-col gap-16 md:flex md:items-center md:justify-center md:text-center">
         <hgroup class="space-y-4">
           <h2 class="text-3xl font-bold md:text-5xl lg:text-6xl">
             Let's chat or collab?

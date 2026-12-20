@@ -6,7 +6,7 @@ interface Props {
 
 const { tag, count } = Astro.props;
 
-export function generateTagColor(tag: string) {
+function generateTagColor(tag: string) {
   let hash = 0;
   for (let i = 0; i < tag.length; i++) {
     hash = (hash << 5) - hash + tag.charCodeAt(i);
@@ -26,5 +26,5 @@ export function generateTagColor(tag: string) {
   style={`background-color: ${generateTagColor(tag)}`}
 >
   {tag}
-  {count && `(${count})`}
+  {count !== undefined && ` (${count})`}
 </span>

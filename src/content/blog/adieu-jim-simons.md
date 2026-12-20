@@ -1,7 +1,7 @@
 ---
 title: Adieu Jim Simons
 description: The great mathematician, trader, and philanthropist of Wall Street is gone.
-heroImage: ../../../public/blog/adieu-jim-simons.webp
+heroImage: ../../assets/blog/adieu-jim-simons.webp
 publishedOn: 2024-05-11
 tags: [death, life]
 ---

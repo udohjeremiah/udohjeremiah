@@ -1,7 +1,7 @@
 ---
 title: "Remix Todo App: Part 3 - Multiple Forms with Single Button and Concurrent Mutations"
 description: Learn how to implement multiple forms with a single button for mutations and handle concurrent mutations efficiently in Remix.
-heroImage: ../../../public/blog/remix-todo-app/hero.webp
+heroImage: ../../assets/blog/remix-todo-app.webp
 publishedOn: 2024-10-17T00:00:03Z
 tags: [coding, remix]
 ---

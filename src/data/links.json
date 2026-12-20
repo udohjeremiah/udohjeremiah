@@ -1,466 +1,469 @@
-[
-  {
-    "title": "100 must know CLI tools for developers",
-    "href": "https://100-cli-tools.netlify.app"
-  },
-  {
-    "title": "The Arguments Against Open Source AI are Very Bad",
-    "href": "https://tombedor.dev/arguments-against-open-source-ai-are-very-bad"
-  },
-  {
-    "title": "The Era of Personal Software",
-    "href": "https://allen.hutchison.org/2025/11/28/the-era-of-personal-software"
-  },
-  {
-    "title": "How coding agents work",
-    "href": "https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work"
-  },
-  {
-    "title": "pre-commit hooks are fundamentally broken",
-    "href": "https://jyn.dev/pre-commit-hooks-are-fundamentally-broken"
-  },
-  {
-    "title": "Reverse Engineering ChatGPT Web: How OpenAI Built for a Billion Users",
-    "href": "https://performance.dev/chatgpt"
-  },
-  {
-    "title": "Learn SQL and SQLx by Building a Book Library CLI in Rust",
-    "href": "https://blog.sheerluck.dev/posts/learn-sql-and-sqlx-by-building-a-book-library-cli-in-rust"
-  },
-  {
-    "title": "Rewriting the world in Rust",
-    "href": "https://bitfieldconsulting.com/posts/rewrite-in-rust"
-  },
-  {
-    "title": "Self-Hosting Guide",
-    "href": "https://github.com/mikeroyal/Self-Hosting-Guide"
-  },
-  {
-    "title": "Meta Harnesses, Agents, and Lessons from the Framework Wars",
-    "href": "https://nx.dev/blog/meta-harnesses-agents-and-lessons-from-the-framework-wars"
-  },
-  {
-    "title": "Who is Speaking On Your Behalf?",
-    "href": "https://dev.to/unicodeveloper/who-is-speaking-on-your-behalf-2c5e"
-  },
-  {
-    "title": "FRIGHTENINGLY AMBITIOUS STARTUP IDEAS",
-    "href": "https://paulgraham.com/ambitious.html"
-  },
-  {
-    "title": "How to Earn a Billion Dollars",
-    "href": "https://paulgraham.com/earn.html"
-  },
-  {
-    "title": "My Thoughts on AI, Part 1: Fears, Opinions, and Mental Journey",
-    "href": "https://blog.isquaredsoftware.com/2026/05/ai-thoughts-part-1-fears-opinions-journey"
-  },
-  {
-    "title": "Confidence : Look | Feel | Sound",
-    "href": "https://gifts.vinhgiang.com/confidence-framework-1"
-  },
-  {
-    "title": "How to Work With GitHub and Multiple Accounts",
-    "href": "https://code.tutsplus.com/quick-tip-how-to-work-with-github-and-multiple-accounts--net-22574t"
-  },
-  {
-    "title": "Coding Career Advice: Using Git for Version Control Effectively",
-    "href": "https://blog.isquaredsoftware.com/2021/01/coding-career-git-usage/"
-  },
-  {
-    "title": "Making Software",
-    "href": "https://www.makingsoftware.com"
-  },
-  {
-    "title": "A Social Filesystem",
-    "href": "https://overreacted.io/a-social-filesystem"
-  },
-  {
-    "title": "The Adolescence of Technology",
-    "href": "https://www.darioamodei.com/essay/the-adolescence-of-technology"
-  },
-  {
-    "title": "How LLMs Really Work",
-    "href": "https://arpitbhayani.me/blogs/how-llms-work"
-  },
-  {
-    "title": "9 Times the Web Platform Was Influenced by Libraries",
-    "href": "https://jadjoubran.io/blog/web-platform-influenced-by-libraries"
-  },
-  {
-    "title": "Agentic Coding is a Trap",
-    "href": "https://larsfaye.com/articles/agentic-coding-is-a-trap"
-  },
-  {
-    "title": "Inside GitHub's Fake Star Economy",
-    "href": "https://awesomeagents.ai/news/github-fake-stars-investigation"
-  },
-  {
-    "title": "The Git Commands I Run Before Reading Any Code",
-    "href": "https://piechowski.io/post/git-commands-before-reading-code"
-  },
-  {
-    "title": "How Do We Get Developers to Read the Docs",
-    "href": "https://idiallo.com/blog/how-do-we-get-developers-to-read-the-docs"
-  },
-  {
-    "title": "Everyone knows what an email address is, right?",
-    "href": "https://e-mail.wtf"
-  },
-  {
-    "title": "Reports of code's death are greatly exaggerated",
-    "href": "https://stevekrouse.com/precision"
-  },
-  {
-    "title": "The Top 10 Biggest Conspiracies in Open Source",
-    "href": "https://nesbitt.io/2026/03/25/the-top-10-biggest-conspiracies-in-open-source.html"
-  },
-  {
-    "title": "Your product ideas probably suck (that's ok)",
-    "href": "https://newsletter.posthog.com/p/a-simple-guide-to-validating-product"
-  },
-  {
-    "title": "Love is freedom",
-    "href": "https://stephango.com/love"
-  },
-  {
-    "title": "A World Unobserved",
-    "href": "https://blog.cosmos-institute.org/p/a-world-unobserved"
-  },
-  {
-    "title": "Designing Design Systems",
-    "href": "https://tkdodo.eu/blog/designing-design-systems"
-  },
-  {
-    "title": "Maybe it wasn't the tech after all",
-    "href": "https://blog.robbowley.net/2025/09/04/maybe-it-wasnt-the-tech-after-all"
-  },
-  {
-    "title": "How to Manage your Time as an Engineer ⏱️",
-    "href": "https://hybridhacker.email/p/how-to-manage-your-time-as-an-engineer"
-  },
-  {
-    "title": "How to Build an MVP in 7 Steps (with Case Studies)",
-    "href": "https://www.the-founders-corner.com/p/our-7-step-guide-for-a-successful"
-  },
-  {
-    "title": "Workaholism — a 21st-century addiction",
-    "href": "https://www.bps.org.uk/psychologist/workaholism-21st-century-addiction"
-  },
-  {
-    "title": "Frankenstein: A Child Without a Childhood",
-    "href": "https://blog.cosmos-institute.org/p/frankenstein-a-child-without-a-childhood"
-  },
-  {
-    "title": "The Smartest Person in the Room Asks the 'Dumbest' Questions",
-    "href": "https://alifeengineered.substack.com/p/the-smartest-person-in-the-room-asks"
-  },
-  {
-    "title": "Why I Spent $10,000 Learning How to Talk",
-    "href": "https://alifeengineered.substack.com/p/why-i-spent-10000-learning-how-to"
-  },
-  {
-    "title": "Presenting",
-    "href": "https://birchdocs.tokyo/other/presenting"
-  },
-  {
-    "title": "My Programming Career is a Historical Artifact",
-    "href": "https://payne.io/posts/historical-artifact"
-  },
-  {
-    "title": "A Brief History of Domains",
-    "href": "https://www.dotcom.press/history-of-domains"
-  },
-  {
-    "title": "Build Your Own Database",
-    "href": "https://www.nan.fyi/database"
-  },
-  {
-    "title": "The Sky Is Falling, The Web Is Dead",
-    "href": "https://tedium.co/2025/10/25/web-dead-predictions-george-colony"
-  },
-  {
-    "title": "Just use cURL",
-    "href": "https://justuse.org/curl"
-  },
-  {
-    "title": "The inevitability of anger",
-    "href": "https://www.baldurbjarnason.com/2025/the-inevitability-of-anger"
-  },
-  {
-    "title": "What Actually Happens When You Press 'Send' to ChatGPT",
-    "href": "https://blog.bytebytego.com/p/what-actually-happens-when-you-press"
-  },
-  {
-    "title": "Everything I know about good API design",
-    "href": "https://www.seangoedecke.com/good-api-design"
-  },
-  {
-    "title": "The story of how RSS beat Microsoft",
-    "href": "https://buttondown.com/blog/rss-vs-ice"
-  },
-  {
-    "title": "The Programmer Identity Crisis",
-    "href": "https://hojberg.xyz/the-programmer-identity-crisis"
-  },
-  {
-    "title": "The Zero-Dollar Dream Job",
-    "href": "https://www.the-founders-corner.com/p/the-zero-dollar-dream-job-how-to"
-  },
-  {
-    "title": "Nobody Cares How Hard You Work",
-    "href": "https://alifeengineered.substack.com/p/nobody-cares-how-hard-you-work"
-  },
-  {
-    "title": "Lesser Apes",
-    "href": "https://www.generalist.com/p/lesser-apes"
-  },
-  {
-    "title": "What Is a Modular Monolith And Why You Should Care?",
-    "href": "https://thetshaped.dev/p/what-is-a-modular-monolith-benefits-and-microservices-challenges"
-  },
-  {
-    "title": "Fault Tolerance",
-    "href": "https://www.brandondail.com/posts/fault-tolerance-react"
-  },
-  {
-    "title": "Colocation",
-    "href": "https://kentcdodds.com/blog/colocation"
-  },
-  {
-    "title": "The Scam Called \"You Don't Have to Remember Anything\"",
-    "href": "https://zettelkasten.de/posts/the-scam-called-you-dont-have-to-remember-anything"
-  },
-  {
-    "title": "Developers, Don't Settle",
-    "href": "https://www.youssefbee.com/posts/dont-settle"
-  },
-  {
-    "title": "Skip to the end",
-    "href": "https://thenanyu.com/skip-to-the-end.html"
-  },
-  {
-    "title": "AI as teleportation",
-    "href": "https://www.geoffreylitt.com/2025/09/10/ai-as-teleportation.html"
-  },
-  {
-    "title": "You don't need animations",
-    "href": "https://emilkowal.ski/ui/you-dont-need-animations"
-  },
-  {
-    "title": "The Last Programmers",
-    "href": "https://www.xipu.li/posts/the-last-programmers"
-  },
-  {
-    "title": "The Syncing Era of the Web",
-    "href": "https://frontendatscale.com/issues/50"
-  },
-  {
-    "title": "You no longer need JavaScript",
-    "href": "https://lyra.horse/blog/2025/08/you-dont-need-js"
-  },
-  {
-    "title": "AI Will Not Make You Rich",
-    "href": "https://joincolossus.com/article/ai-will-not-make-you-rich"
-  },
-  {
-    "title": "The Basics of Anchor Positioning",
-    "href": "https://ishadeed.com/article/anchor-positioning"
-  },
-  {
-    "title": "I'm not ignoring your message—I'm overwhelmed by the tyranny of being reachable",
-    "href": "https://www.theguardian.com/commentisfree/2025/jul/01/im-not-ignoring-your-message-im-overwhelmed-by-the-tyranny-of-being-reachable"
-  },
-  {
-    "title": "Pixar's 22 Rules of Storytelling",
-    "href": "https://www.aerogrammestudio.com/2013/03/07/pixars-22-rules-of-storytelling"
-  },
-  {
-    "title": "Extreme brainstorming questions to trigger new, better ideas",
-    "href": "https://longform.asmartbear.com/extreme-questions"
-  },
-  {
-    "title": "Full-Breadth Developers",
-    "href": "https://justin.searls.co/posts/full-breadth-developers"
-  },
-  {
-    "title": "We are still the web",
-    "href": "https://thehistoryoftheweb.com/we-are-still-the-web"
-  },
-  {
-    "title": "The deskilling of web dev is harming us all",
-    "href": "https://www.baldurbjarnason.com/2024/the-deskilling-of-web-dev-is-harming-us-all"
-  },
-  {
-    "title": "Anatomy of a web component",
-    "href": "https://dbushell.com/2025/08/01/anatomy-of-a-web-component/"
-  },
-  {
-    "title": "Things not to do as a presenter if you want to a great talk recording",
-    "href": "https://christianheilmann.com/2025/08/05/things-not-to-do-as-a-presenter-if-you-want-a-great-talk-recording"
-  },
-  {
-    "title": "Are we really engineers?",
-    "href": "https://www.hillelwayne.com/post/are-we-really-engineers"
-  },
-  {
-    "title": "Generative AI is not going to build your engineering team for you",
-    "href": "https://stackoverflow.blog/2024/12/31/generative-ai-is-not-going-to-build-your-engineering-team-for-you"
-  },
-  {
-    "title": "Simple live reload for developing static sites",
-    "href": "https://leanrada.com/notes/simple-live-reload"
-  },
-  {
-    "title": "Lunch with Alan Kay: how to become educated enough to invent the future",
-    "href": "https://futureofcoding.org/notes/alan-kay-lunch"
-  },
-  {
-    "title": "Vibe code is legacy code",
-    "href": "https://blog.val.town/vibe-code"
-  },
-  {
-    "title": "A cheatsheet of animation-ranges for your next scroll-driven animation",
-    "href": "https://webkit.org/blog/17184/so-many-ranges-so-little-time-a-cheatsheet-of-animation-ranges-for-your-next-scroll-driven-animation"
-  },
-  {
-    "title": "A Survival Playbook for an AI-first World",
-    "href": "https://www.suffsyed.com/futurememo/a-survival-playbook-for-an-ai-first-world"
-  },
-  {
-    "title": "What Most People are Oblivious About AI Hype",
-    "href": "https://www.suffsyed.com/futurememo/what-most-people-are-oblivious-to"
-  },
-  {
-    "title": "Why People are buying into AI Doomerism",
-    "href": "https://www.suffsyed.com/futurememo/why-people-are-buying-into-ai-doomerism"
-  },
-  {
-    "title": "Why I'm Giving Up My Design Title—And What That Says About The Future of Design",
-    "href": "https://www.suffsyed.com/futurememo/why-im-leaving-design"
-  },
-  {
-    "title": "Everyone is crazy now",
-    "href": "https://benn.substack.com/p/everyone-is-crazy-now"
-  },
-  {
-    "title": "Do not download the app, use the website",
-    "href": "https://idiallo.com/blog/dont-download-apps"
-  },
-  {
-    "title": "It's time for modern CSS to kill the SPA",
-    "href": "https://www.jonoalderson.com/conjecture/its-time-for-modern-css-to-kill-the-spa"
-  },
-  {
-    "title": "Productivity",
-    "href": "https://blog.samaltman.com/productivity"
-  },
-  {
-    "title": "How can I ... ?",
-    "href": "https://tkdodo.eu/blog/how-can-i"
-  },
-  {
-    "title": "Functional HTML",
-    "href": "https://overreacted.io/functional-html"
-  },
-  {
-    "title": "How to Avoid Sleepwalking into Irrelevance in the Age of AI",
-    "href": "https://www.thecaringtechie.com/p/how-to-avoid-sleepwalking-into-irrelevance"
-  },
-  {
-    "title": "Good vs Great Animations",
-    "href": "https://emilkowal.ski/ui/good-vs-great-animations"
-  },
-  {
-    "title": "Every Html Element",
-    "href": "https://iamwillwang.com/every-html-element"
-  },
-  {
-    "title": "So, you want to push a web platform feature?",
-    "href": "https://blog.yoav.ws/posts/so_you_want_to_push_a_web_platform_feature"
-  },
-  {
-    "title": "Open-Source is Just That",
-    "href": "https://vale.rocks/posts/open-source-entitlement"
-  },
-  {
-    "title": "How not to be boring",
-    "href": "https://newsletter.posthog.com/p/how-not-to-be-boring"
-  },
-  {
-    "title": "Learn In Public",
-    "href": "https://www.swyx.io/learn-in-public"
-  },
-  {
-    "title": "Building a digital garden with Obsidian and Astro",
-    "href": "https://www.emgoto.com/obsidian-digital-garden"
-  },
-  {
-    "title": "The Best Programmers I Know",
-    "href": "https://endler.dev/2025/best-programmers"
-  },
-  {
-    "title": "Taste Is Eating Silicon Valley.",
-    "href": "https://www.workingtheorys.com/p/taste-is-eating-silicon-valley"
-  },
-  {
-    "title": "Who Knows What's Good or Bad?",
-    "href": "https://davidgallan.medium.com/who-knows-what-s-good-or-bad-my-tedx-talk-transcript-8404344779ce"
-  },
-  {
-    "title": "Using the Platform",
-    "href": "https://timkadlec.com/remembers/2019-10-21-using-the-platform"
-  },
-  {
-    "title": "Why AI Is Making Dev Skills More Valuable, Not Less",
-    "href": "https://www.builder.io/blog/ai-dev-skill"
-  },
-  {
-    "title": "A handful of reasons JavaScript won't be available",
-    "href": "https://piccalil.li/blog/a-handful-of-reasons-javascript-wont-be-available"
-  },
-  {
-    "title": "How to be a -10x Engineer",
-    "href": "https://taylor.town/-10x"
-  },
-  {
-    "title": "Minimal CSS-only blurry image placeholders",
-    "href": "https://leanrada.com/notes/css-only-lqip"
-  },
-  {
-    "title": "Writes and Write-Nots",
-    "href": "https://paulgraham.com/writes.html"
-  },
-  {
-    "title": "Publishing your work increases your luck",
-    "href": "https://github.com/readme/guides/publishing-your-work"
-  },
-  {
-    "title": "Cool URIs don't change",
-    "href": "https://www.w3.org/Provider/Style/URI.html"
-  },
-  {
-    "title": "Turing Machines",
-    "href": "https://samwho.dev/turing-machines"
-  },
-  {
-    "title": "React \"as\" Prop Using TypeScript",
-    "href": "https://playfulprogramming.com/posts/react-as-prop"
-  },
-  {
-    "title": "How Git Internally Works",
-    "href": "https://octobot.medium.com/how-git-internally-works-1f0932067bee"
-  },
-  {
-    "title": "Why LLM-Powered Programming is More Mech Suit Than Artificial Human",
-    "href": "https://matthewsinclair.com/blog/0178-why-llm-powered-programming-is-more-mech-suit-than-artificial-human"
-  },
-  {
-    "title": "How JavaScript Works Behind the Scenes",
-    "href": "https://www.deepintodev.com/blog/how-javascript-works-behind-the-scenes"
-  },
-  {
-    "title": "The Hidden Cost of AI Coding",
-    "href": "https://terriblesoftware.org/2025/04/23/the-hidden-cost-of-ai-coding"
-  }
-]
+{
+  "updatedAt": "2026-07-29",
+  "items": [
+    {
+      "title": "100 must know CLI tools for developers",
+      "href": "https://100-cli-tools.netlify.app"
+    },
+    {
+      "title": "The Arguments Against Open Source AI are Very Bad",
+      "href": "https://tombedor.dev/arguments-against-open-source-ai-are-very-bad"
+    },
+    {
+      "title": "The Era of Personal Software",
+      "href": "https://allen.hutchison.org/2025/11/28/the-era-of-personal-software"
+    },
+    {
+      "title": "How coding agents work",
+      "href": "https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work"
+    },
+    {
+      "title": "pre-commit hooks are fundamentally broken",
+      "href": "https://jyn.dev/pre-commit-hooks-are-fundamentally-broken"
+    },
+    {
+      "title": "Reverse Engineering ChatGPT Web: How OpenAI Built for a Billion Users",
+      "href": "https://performance.dev/chatgpt"
+    },
+    {
+      "title": "Learn SQL and SQLx by Building a Book Library CLI in Rust",
+      "href": "https://blog.sheerluck.dev/posts/learn-sql-and-sqlx-by-building-a-book-library-cli-in-rust"
+    },
+    {
+      "title": "Rewriting the world in Rust",
+      "href": "https://bitfieldconsulting.com/posts/rewrite-in-rust"
+    },
+    {
+      "title": "Self-Hosting Guide",
+      "href": "https://github.com/mikeroyal/Self-Hosting-Guide"
+    },
+    {
+      "title": "Meta Harnesses, Agents, and Lessons from the Framework Wars",
+      "href": "https://nx.dev/blog/meta-harnesses-agents-and-lessons-from-the-framework-wars"
+    },
+    {
+      "title": "Who is Speaking On Your Behalf?",
+      "href": "https://dev.to/unicodeveloper/who-is-speaking-on-your-behalf-2c5e"
+    },
+    {
+      "title": "FRIGHTENINGLY AMBITIOUS STARTUP IDEAS",
+      "href": "https://paulgraham.com/ambitious.html"
+    },
+    {
+      "title": "How to Earn a Billion Dollars",
+      "href": "https://paulgraham.com/earn.html"
+    },
+    {
+      "title": "My Thoughts on AI, Part 1: Fears, Opinions, and Mental Journey",
+      "href": "https://blog.isquaredsoftware.com/2026/05/ai-thoughts-part-1-fears-opinions-journey"
+    },
+    {
+      "title": "Confidence : Look | Feel | Sound",
+      "href": "https://gifts.vinhgiang.com/confidence-framework-1"
+    },
+    {
+      "title": "How to Work With GitHub and Multiple Accounts",
+      "href": "https://code.tutsplus.com/quick-tip-how-to-work-with-github-and-multiple-accounts--net-22574t"
+    },
+    {
+      "title": "Coding Career Advice: Using Git for Version Control Effectively",
+      "href": "https://blog.isquaredsoftware.com/2021/01/coding-career-git-usage/"
+    },
+    {
+      "title": "Making Software",
+      "href": "https://www.makingsoftware.com"
+    },
+    {
+      "title": "A Social Filesystem",
+      "href": "https://overreacted.io/a-social-filesystem"
+    },
+    {
+      "title": "The Adolescence of Technology",
+      "href": "https://www.darioamodei.com/essay/the-adolescence-of-technology"
+    },
+    {
+      "title": "How LLMs Really Work",
+      "href": "https://arpitbhayani.me/blogs/how-llms-work"
+    },
+    {
+      "title": "9 Times the Web Platform Was Influenced by Libraries",
+      "href": "https://jadjoubran.io/blog/web-platform-influenced-by-libraries"
+    },
+    {
+      "title": "Agentic Coding is a Trap",
+      "href": "https://larsfaye.com/articles/agentic-coding-is-a-trap"
+    },
+    {
+      "title": "Inside GitHub's Fake Star Economy",
+      "href": "https://awesomeagents.ai/news/github-fake-stars-investigation"
+    },
+    {
+      "title": "The Git Commands I Run Before Reading Any Code",
+      "href": "https://piechowski.io/post/git-commands-before-reading-code"
+    },
+    {
+      "title": "How Do We Get Developers to Read the Docs",
+      "href": "https://idiallo.com/blog/how-do-we-get-developers-to-read-the-docs"
+    },
+    {
+      "title": "Everyone knows what an email address is, right?",
+      "href": "https://e-mail.wtf"
+    },
+    {
+      "title": "Reports of code's death are greatly exaggerated",
+      "href": "https://stevekrouse.com/precision"
+    },
+    {
+      "title": "The Top 10 Biggest Conspiracies in Open Source",
+      "href": "https://nesbitt.io/2026/03/25/the-top-10-biggest-conspiracies-in-open-source.html"
+    },
+    {
+      "title": "Your product ideas probably suck (that's ok)",
+      "href": "https://newsletter.posthog.com/p/a-simple-guide-to-validating-product"
+    },
+    {
+      "title": "Love is freedom",
+      "href": "https://stephango.com/love"
+    },
+    {
+      "title": "A World Unobserved",
+      "href": "https://blog.cosmos-institute.org/p/a-world-unobserved"
+    },
+    {
+      "title": "Designing Design Systems",
+      "href": "https://tkdodo.eu/blog/designing-design-systems"
+    },
+    {
+      "title": "Maybe it wasn't the tech after all",
+      "href": "https://blog.robbowley.net/2025/09/04/maybe-it-wasnt-the-tech-after-all"
+    },
+    {
+      "title": "How to Manage your Time as an Engineer ⏱️",
+      "href": "https://hybridhacker.email/p/how-to-manage-your-time-as-an-engineer"
+    },
+    {
+      "title": "How to Build an MVP in 7 Steps (with Case Studies)",
+      "href": "https://www.the-founders-corner.com/p/our-7-step-guide-for-a-successful"
+    },
+    {
+      "title": "Workaholism — a 21st-century addiction",
+      "href": "https://www.bps.org.uk/psychologist/workaholism-21st-century-addiction"
+    },
+    {
+      "title": "Frankenstein: A Child Without a Childhood",
+      "href": "https://blog.cosmos-institute.org/p/frankenstein-a-child-without-a-childhood"
+    },
+    {
+      "title": "The Smartest Person in the Room Asks the 'Dumbest' Questions",
+      "href": "https://alifeengineered.substack.com/p/the-smartest-person-in-the-room-asks"
+    },
+    {
+      "title": "Why I Spent $10,000 Learning How to Talk",
+      "href": "https://alifeengineered.substack.com/p/why-i-spent-10000-learning-how-to"
+    },
+    {
+      "title": "Presenting",
+      "href": "https://birchdocs.tokyo/other/presenting"
+    },
+    {
+      "title": "My Programming Career is a Historical Artifact",
+      "href": "https://payne.io/posts/historical-artifact"
+    },
+    {
+      "title": "A Brief History of Domains",
+      "href": "https://www.dotcom.press/history-of-domains"
+    },
+    {
+      "title": "Build Your Own Database",
+      "href": "https://www.nan.fyi/database"
+    },
+    {
+      "title": "The Sky Is Falling, The Web Is Dead",
+      "href": "https://tedium.co/2025/10/25/web-dead-predictions-george-colony"
+    },
+    {
+      "title": "Just use cURL",
+      "href": "https://justuse.org/curl"
+    },
+    {
+      "title": "The inevitability of anger",
+      "href": "https://www.baldurbjarnason.com/2025/the-inevitability-of-anger"
+    },
+    {
+      "title": "What Actually Happens When You Press 'Send' to ChatGPT",
+      "href": "https://blog.bytebytego.com/p/what-actually-happens-when-you-press"
+    },
+    {
+      "title": "Everything I know about good API design",
+      "href": "https://www.seangoedecke.com/good-api-design"
+    },
+    {
+      "title": "The story of how RSS beat Microsoft",
+      "href": "https://buttondown.com/blog/rss-vs-ice"
+    },
+    {
+      "title": "The Programmer Identity Crisis",
+      "href": "https://hojberg.xyz/the-programmer-identity-crisis"
+    },
+    {
+      "title": "The Zero-Dollar Dream Job",
+      "href": "https://www.the-founders-corner.com/p/the-zero-dollar-dream-job-how-to"
+    },
+    {
+      "title": "Nobody Cares How Hard You Work",
+      "href": "https://alifeengineered.substack.com/p/nobody-cares-how-hard-you-work"
+    },
+    {
+      "title": "Lesser Apes",
+      "href": "https://www.generalist.com/p/lesser-apes"
+    },
+    {
+      "title": "What Is a Modular Monolith And Why You Should Care?",
+      "href": "https://thetshaped.dev/p/what-is-a-modular-monolith-benefits-and-microservices-challenges"
+    },
+    {
+      "title": "Fault Tolerance",
+      "href": "https://www.brandondail.com/posts/fault-tolerance-react"
+    },
+    {
+      "title": "Colocation",
+      "href": "https://kentcdodds.com/blog/colocation"
+    },
+    {
+      "title": "The Scam Called \"You Don't Have to Remember Anything\"",
+      "href": "https://zettelkasten.de/posts/the-scam-called-you-dont-have-to-remember-anything"
+    },
+    {
+      "title": "Developers, Don't Settle",
+      "href": "https://www.youssefbee.com/posts/dont-settle"
+    },
+    {
+      "title": "Skip to the end",
+      "href": "https://thenanyu.com/skip-to-the-end.html"
+    },
+    {
+      "title": "AI as teleportation",
+      "href": "https://www.geoffreylitt.com/2025/09/10/ai-as-teleportation.html"
+    },
+    {
+      "title": "You don't need animations",
+      "href": "https://emilkowal.ski/ui/you-dont-need-animations"
+    },
+    {
+      "title": "The Last Programmers",
+      "href": "https://www.xipu.li/posts/the-last-programmers"
+    },
+    {
+      "title": "The Syncing Era of the Web",
+      "href": "https://frontendatscale.com/issues/50"
+    },
+    {
+      "title": "You no longer need JavaScript",
+      "href": "https://lyra.horse/blog/2025/08/you-dont-need-js"
+    },
+    {
+      "title": "AI Will Not Make You Rich",
+      "href": "https://joincolossus.com/article/ai-will-not-make-you-rich"
+    },
+    {
+      "title": "The Basics of Anchor Positioning",
+      "href": "https://ishadeed.com/article/anchor-positioning"
+    },
+    {
+      "title": "I'm not ignoring your message—I'm overwhelmed by the tyranny of being reachable",
+      "href": "https://www.theguardian.com/commentisfree/2025/jul/01/im-not-ignoring-your-message-im-overwhelmed-by-the-tyranny-of-being-reachable"
+    },
+    {
+      "title": "Pixar's 22 Rules of Storytelling",
+      "href": "https://www.aerogrammestudio.com/2013/03/07/pixars-22-rules-of-storytelling"
+    },
+    {
+      "title": "Extreme brainstorming questions to trigger new, better ideas",
+      "href": "https://longform.asmartbear.com/extreme-questions"
+    },
+    {
+      "title": "Full-Breadth Developers",
+      "href": "https://justin.searls.co/posts/full-breadth-developers"
+    },
+    {
+      "title": "We are still the web",
+      "href": "https://thehistoryoftheweb.com/we-are-still-the-web"
+    },
+    {
+      "title": "The deskilling of web dev is harming us all",
+      "href": "https://www.baldurbjarnason.com/2024/the-deskilling-of-web-dev-is-harming-us-all"
+    },
+    {
+      "title": "Anatomy of a web component",
+      "href": "https://dbushell.com/2025/08/01/anatomy-of-a-web-component/"
+    },
+    {
+      "title": "Things not to do as a presenter if you want to a great talk recording",
+      "href": "https://christianheilmann.com/2025/08/05/things-not-to-do-as-a-presenter-if-you-want-a-great-talk-recording"
+    },
+    {
+      "title": "Are we really engineers?",
+      "href": "https://www.hillelwayne.com/post/are-we-really-engineers"
+    },
+    {
+      "title": "Generative AI is not going to build your engineering team for you",
+      "href": "https://stackoverflow.blog/2024/12/31/generative-ai-is-not-going-to-build-your-engineering-team-for-you"
+    },
+    {
+      "title": "Simple live reload for developing static sites",
+      "href": "https://leanrada.com/notes/simple-live-reload"
+    },
+    {
+      "title": "Lunch with Alan Kay: how to become educated enough to invent the future",
+      "href": "https://futureofcoding.org/notes/alan-kay-lunch"
+    },
+    {
+      "title": "Vibe code is legacy code",
+      "href": "https://blog.val.town/vibe-code"
+    },
+    {
+      "title": "A cheatsheet of animation-ranges for your next scroll-driven animation",
+      "href": "https://webkit.org/blog/17184/so-many-ranges-so-little-time-a-cheatsheet-of-animation-ranges-for-your-next-scroll-driven-animation"
+    },
+    {
+      "title": "A Survival Playbook for an AI-first World",
+      "href": "https://www.suffsyed.com/futurememo/a-survival-playbook-for-an-ai-first-world"
+    },
+    {
+      "title": "What Most People are Oblivious About AI Hype",
+      "href": "https://www.suffsyed.com/futurememo/what-most-people-are-oblivious-to"
+    },
+    {
+      "title": "Why People are buying into AI Doomerism",
+      "href": "https://www.suffsyed.com/futurememo/why-people-are-buying-into-ai-doomerism"
+    },
+    {
+      "title": "Why I'm Giving Up My Design Title—And What That Says About The Future of Design",
+      "href": "https://www.suffsyed.com/futurememo/why-im-leaving-design"
+    },
+    {
+      "title": "Everyone is crazy now",
+      "href": "https://benn.substack.com/p/everyone-is-crazy-now"
+    },
+    {
+      "title": "Do not download the app, use the website",
+      "href": "https://idiallo.com/blog/dont-download-apps"
+    },
+    {
+      "title": "It's time for modern CSS to kill the SPA",
+      "href": "https://www.jonoalderson.com/conjecture/its-time-for-modern-css-to-kill-the-spa"
+    },
+    {
+      "title": "Productivity",
+      "href": "https://blog.samaltman.com/productivity"
+    },
+    {
+      "title": "How can I ... ?",
+      "href": "https://tkdodo.eu/blog/how-can-i"
+    },
+    {
+      "title": "Functional HTML",
+      "href": "https://overreacted.io/functional-html"
+    },
+    {
+      "title": "How to Avoid Sleepwalking into Irrelevance in the Age of AI",
+      "href": "https://www.thecaringtechie.com/p/how-to-avoid-sleepwalking-into-irrelevance"
+    },
+    {
+      "title": "Good vs Great Animations",
+      "href": "https://emilkowal.ski/ui/good-vs-great-animations"
+    },
+    {
+      "title": "Every Html Element",
+      "href": "https://iamwillwang.com/every-html-element"
+    },
+    {
+      "title": "So, you want to push a web platform feature?",
+      "href": "https://blog.yoav.ws/posts/so_you_want_to_push_a_web_platform_feature"
+    },
+    {
+      "title": "Open-Source is Just That",
+      "href": "https://vale.rocks/posts/open-source-entitlement"
+    },
+    {
+      "title": "How not to be boring",
+      "href": "https://newsletter.posthog.com/p/how-not-to-be-boring"
+    },
+    {
+      "title": "Learn In Public",
+      "href": "https://www.swyx.io/learn-in-public"
+    },
+    {
+      "title": "Building a digital garden with Obsidian and Astro",
+      "href": "https://www.emgoto.com/obsidian-digital-garden"
+    },
+    {
+      "title": "The Best Programmers I Know",
+      "href": "https://endler.dev/2025/best-programmers"
+    },
+    {
+      "title": "Taste Is Eating Silicon Valley.",
+      "href": "https://www.workingtheorys.com/p/taste-is-eating-silicon-valley"
+    },
+    {
+      "title": "Who Knows What's Good or Bad?",
+      "href": "https://davidgallan.medium.com/who-knows-what-s-good-or-bad-my-tedx-talk-transcript-8404344779ce"
+    },
+    {
+      "title": "Using the Platform",
+      "href": "https://timkadlec.com/remembers/2019-10-21-using-the-platform"
+    },
+    {
+      "title": "Why AI Is Making Dev Skills More Valuable, Not Less",
+      "href": "https://www.builder.io/blog/ai-dev-skill"
+    },
+    {
+      "title": "A handful of reasons JavaScript won't be available",
+      "href": "https://piccalil.li/blog/a-handful-of-reasons-javascript-wont-be-available"
+    },
+    {
+      "title": "How to be a -10x Engineer",
+      "href": "https://taylor.town/-10x"
+    },
+    {
+      "title": "Minimal CSS-only blurry image placeholders",
+      "href": "https://leanrada.com/notes/css-only-lqip"
+    },
+    {
+      "title": "Writes and Write-Nots",
+      "href": "https://paulgraham.com/writes.html"
+    },
+    {
+      "title": "Publishing your work increases your luck",
+      "href": "https://github.com/readme/guides/publishing-your-work"
+    },
+    {
+      "title": "Cool URIs don't change",
+      "href": "https://www.w3.org/Provider/Style/URI.html"
+    },
+    {
+      "title": "Turing Machines",
+      "href": "https://samwho.dev/turing-machines"
+    },
+    {
+      "title": "React \"as\" Prop Using TypeScript",
+      "href": "https://playfulprogramming.com/posts/react-as-prop"
+    },
+    {
+      "title": "How Git Internally Works",
+      "href": "https://octobot.medium.com/how-git-internally-works-1f0932067bee"
+    },
+    {
+      "title": "Why LLM-Powered Programming is More Mech Suit Than Artificial Human",
+      "href": "https://matthewsinclair.com/blog/0178-why-llm-powered-programming-is-more-mech-suit-than-artificial-human"
+    },
+    {
+      "title": "How JavaScript Works Behind the Scenes",
+      "href": "https://www.deepintodev.com/blog/how-javascript-works-behind-the-scenes"
+    },
+    {
+      "title": "The Hidden Cost of AI Coding",
+      "href": "https://terriblesoftware.org/2025/04/23/the-hidden-cost-of-ai-coding"
+    }
+  ]
+}

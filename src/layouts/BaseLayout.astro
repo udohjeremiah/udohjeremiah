@@ -1,13 +1,15 @@
 ---
-import opengraphImage from "@assets/opengraph-image.png";
-import BaseHead from "@components/BaseHead.astro";
-import Footer from "@components/Footer.astro";
-import Header from "@components/Header.astro";
+import type { ComponentProps } from "astro/types";
+
+import opengraphImage from "@/assets/opengraph-image.png";
+import BaseHead from "@/components/BaseHead.astro";
+import Footer from "@/components/Footer.astro";
 import "@fontsource-variable/geist";
 import "@fontsource-variable/geist-mono";
-import "@styles/global.css";
-import type { ComponentProps } from "astro/types";
-import { SITE_DESCRIPTION, SITE_TITLE } from "src/constants";
+
+import "@/styles/global.css";
+import Header from "@/components/Header.astro";
+import { SITE_DESCRIPTION, SITE_TITLE } from "@/constants";
 
 type Props = ComponentProps<typeof BaseHead> & { children: unknown };
 
@@ -15,12 +17,13 @@ const {
   title = SITE_TITLE,
   description = SITE_DESCRIPTION,
   image = opengraphImage,
+  type = "website",
 } = Astro.props;
 ---
 
 <!doctype html>
 <html lang="en-GB">
-  <BaseHead title={title} description={description} image={image} />
+  <BaseHead title={title} description={description} image={image} type={type} />
   <body>
     <Header />
     <slot />

@@ -1,7 +1,7 @@
 ---
 title: How To Set Up A New Web Project
 description: A step-by-step guide to initiating and configuring your web project from the ground up.
-heroImage: ../../../public/blog/how-to-set-up-a-new-web-project/hero.webp
+heroImage: ../../assets/blog/how-to-set-up-a-new-web-project.webp
 publishedOn: 2024-08-04
 tags: [coding, remix]
 ---

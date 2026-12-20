@@ -1,7 +1,7 @@
 ---
 title: How Remix's Flat File-Based Routing Works
 description: Learn how Remix's flat file-based routing generates routes from file names.
-heroImage: ../../../public/blog/how-remix-flat-file-based-routing-works.webp
+heroImage: ../../assets/blog/how-remix-flat-file-based-routing-works.webp
 publishedOn: 2024-09-13
 tags: [coding, remix]
 ---

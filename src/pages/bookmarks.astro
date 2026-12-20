@@ -1,17 +1,11 @@
 ---
-import PageHeader from "@components/PageHeader.astro";
-import links from "@data/links.json";
-import BaseLayout from "@layouts/BaseLayout.astro";
+import PageHeader from "@/components/PageHeader.astro";
+import links from "@/data/links.json";
+import BaseLayout from "@/layouts/BaseLayout.astro";
 
-import fs from "fs";
-import path from "path";
-
-const lastUpdated = new Date(
-  Math.max(
-    fs.statSync(path.resolve(".", "src/pages/bookmarks.astro")).mtime.getTime(),
-    fs.statSync(path.resolve(".", "src/data/links.json")).mtime.getTime(),
-  ),
-);
+const { updatedAt, items } = links;
+const lastUpdated = new Date(updatedAt);
+const sortedLinks = items.toSorted((a, b) => a.title.localeCompare(b.title));
 ---
 
 <BaseLayout
@@ -37,22 +31,18 @@ const lastUpdated = new Date(
       <p>
         This page exists to help me keep track of links to things I've read and
         liked on the internet. You can call them my
-        <i>"all-time favourite things on the internet."</i> I know, I know — browsers
-        have this feature 🤧. I've tried using it before, but it just doesn't work
-        for me. A change of laptop or uninstalling a browser is enough to make me
-        lose them 🤷‍♂️.
+        <i>"all-time favourite things on the internet."</i> I know, I know —
+        browsers have this feature 🤧. I've tried using it before, but it just
+        doesn't work for me. A change of laptop or uninstalling a browser is
+        enough to make me lose them 🤷‍♂️.
       </p>
     </div>
     <ul class="marker:text-muted-foreground list-disc space-y-2 ps-6.5">
-      {
-        links
-          .sort((a, b) => a.title.localeCompare(b.title))
-          .map((link) => (
-            <li class="ps-1.5">
-              <a href={link.href}>{link.title}</a>
-            </li>
-          ))
-      }
+      {sortedLinks.map((link) => (
+        <li class="ps-1.5">
+          <a href={link.href}>{link.title}</a>
+        </li>
+      ))}
     </ul>
   </main>
 </BaseLayout>

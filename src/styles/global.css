@@ -1,6 +1,5 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
-@config "../../tailwind.config.js";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -35,6 +34,47 @@
   --color-border: #646236;
 }
 
+.prose {
+  --tw-prose-body: var(--color-foreground);
+  --tw-prose-headings: var(--color-foreground);
+  --tw-prose-lead: var(--color-muted-foreground);
+  --tw-prose-links: var(--color-foreground);
+  --tw-prose-bold: var(--color-foreground);
+  --tw-prose-counters: var(--color-muted-foreground);
+  --tw-prose-bullets: var(--color-muted);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-foreground);
+  --tw-prose-quote-borders: var(--color-border);
+  --tw-prose-captions: var(--color-muted-foreground);
+  --tw-prose-code: var(--color-foreground);
+  --tw-prose-pre-code: var(--color-card-foreground);
+  --tw-prose-pre-bg: var(--color-card);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: var(--color-border);
+}
+
+.prose table {
+  display: block;
+  overflow-x: auto;
+}
+
+.prose :not(pre) > code {
+  overflow-wrap: break-word;
+  background-color: var(--color-muted);
+  border-radius: 0.375rem;
+  padding-inline: calc(var(--spacing) * 1);
+  padding-block: calc(var(--spacing) * 0.5);
+}
+
+.prose :not(pre) > code::before,
+.prose :not(pre) > code::after {
+  content: none;
+}
+
+.prose a {
+  text-decoration: none;
+}
+
 @layer base {
   *,
   ::after,
@@ -47,7 +87,7 @@
   }
 
   body {
-    min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     background-color: var(--color-background);
@@ -56,16 +96,40 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  #site-nav[data-state="closed"] {
-    @apply pointer-events-none transition-none;
-    transform: translate3d(0px, -100vh, 0px) scale3d(1, 1, 1) rotateX(0deg)
-      rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
+  #site-nav {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    padding: 0;
+    color: var(--color-foreground);
+    background-color: var(--color-muted);
+    opacity: 0;
+    translate: 0 -100%;
+    transition:
+      translate 1s ease-in-out,
+      opacity 1s ease-in-out,
+      display 1s allow-discrete,
+      overlay 1s allow-discrete;
   }
 
-  #site-nav[data-state="open"] {
-    @apply pointer-events-auto transition-transform;
-    transform: translate3d(0px, 0vh, 0px) scale3d(1, 1, 1) rotateX(0deg)
-      rotateY(0deg) rotateZ(0deg) skew(0deg, 0deg);
+  #site-nav[open] {
+    display: flex;
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    #site-nav[open] {
+      opacity: 0;
+      translate: 0 -100%;
+    }
+  }
+
+  #site-nav::backdrop {
+    background: transparent;
   }
 
   a {
@@ -118,5 +182,25 @@
     to {
       clip-path: circle(100% at 50% 50%);
     }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
   }
 }

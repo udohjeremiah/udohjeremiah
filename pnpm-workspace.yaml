@@ -1,3 +1,10 @@
 allowBuilds:
   esbuild: true
+  lefthook: true
   sharp: true
+
+# eslint-plugin-astro 3 supports ESLint 10 and eslint-plugin-jsx-a11y-x.
+# Its optional jsx-a11y peer is auto-installed but not compatible yet.
+peerDependencyRules:
+  allowedVersions:
+    "eslint-plugin-jsx-a11y>eslint": "10"

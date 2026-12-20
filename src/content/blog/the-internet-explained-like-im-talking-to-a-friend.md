@@ -1,7 +1,7 @@
 ---
 title: The Internet — Explained Like I'm Talking to a Friend
 description: A simple, no-jargon breakdown of how the internet works — what it is, where it came from, why it was built, and how it runs today. No tech degree required.
-heroImage: ../../../public/blog/the-internet-explained-like-im-talking-to-a-friend.webp
+heroImage: ../../assets/blog/the-internet-explained-like-im-talking-to-a-friend.webp
 publishedOn: 2025-08-14
 tags: [internet, web]
 ---

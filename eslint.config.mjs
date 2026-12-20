@@ -1,15 +1,16 @@
+import js from "@eslint/js";
+import astro from "eslint-plugin-astro";
+import perfectionist from "eslint-plugin-perfectionist";
 import { defineConfig } from "eslint/config";
 import globals from "globals";
-import js from "@eslint/js";
 import tseslint from "typescript-eslint";
-import astro from "eslint-plugin-astro";
-import prettier from "eslint-plugin-prettier";
-
-// parsers
-const tsParser = tseslint.parser;
-const astroParser = astro.parser;
 
 export default defineConfig([
+  // Ignore patterns
+  {
+    ignores: ["dist/**", ".astro/**", "**/*.d.ts", ".github/**"],
+  },
+
   // Global configuration
   {
     languageOptions: {
@@ -24,39 +25,23 @@ export default defineConfig([
   js.configs.recommended,
   tseslint.configs.recommended,
 
-  // Prettier config
-  {
-    plugins: {
-      prettier: prettier,
-    },
-    rules: {
-      // disable warnings, since prettier should format on save
-      "prettier/prettier": "off",
-    },
-  },
-
-  // astro setup with a11y
+  // Astro setup with a11y
   astro.configs.recommended,
   astro.configs["jsx-a11y-recommended"],
   {
     files: ["**/*.astro"],
-    languageOptions: {
-      parser: astroParser,
-      parserOptions: {
-        parser: tsParser,
-        extraFileExtensions: [".astro"],
-        sourceType: "module",
-        ecmaVersion: "latest",
-        project: "./tsconfig.json",
-      },
-    },
     rules: {
       "no-undef": "off", // Disable "not defined" errors for specific Astro types that are globally available (ImageMetadata)
     },
   },
 
-  // Ignore patterns
+  // Import sorting
   {
-    ignores: ["dist/**", "**/*.d.ts", ".github/", ".husky/"],
+    plugins: {
+      perfectionist,
+    },
+    rules: {
+      "perfectionist/sort-imports": "error",
+    },
   },
 ]);

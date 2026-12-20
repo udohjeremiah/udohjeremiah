@@ -1,7 +1,9 @@
 ---
-export type Props = Record<string, never>;
 ---
 
+<label for="theme" class="sr-only">
+  Theme
+</label>
 <select id="theme" class="cursor-pointer appearance-none text-2xl">
   <option value="system">💻</option>
   <option value="light">☀️</option>
@@ -28,16 +30,30 @@ export type Props = Record<string, never>;
     }
   }
 
-  function handleChange() {
-    const theme = themeSelect.value;
+  function updateTheme(theme: string) {
     applyTheme(theme);
     localStorage.setItem("theme", theme);
   }
 
+  function runWithTransition(update: () => void) {
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (document.startViewTransition && !reduceMotion) {
+      document.startViewTransition(update);
+    } else {
+      update();
+    }
+  }
+
   media.addEventListener("change", () => {
-    document.startViewTransition(() => applyTheme(themeSelect.value));
+    if (themeSelect.value === "system") {
+      runWithTransition(() => applyTheme("system"));
+    }
   });
+
   themeSelect.addEventListener("change", () => {
-    document.startViewTransition(handleChange);
+    const theme = themeSelect.value;
+    runWithTransition(() => updateTheme(theme));
   });
 </script>

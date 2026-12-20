@@ -1,7 +1,7 @@
 ---
 title: There Will Be Code
 description: We will always have code, even with the combination of quantum computing and AI, because code represents the details of the requirements.
-heroImage: ../../../public/blog/there-will-be-code.webp
+heroImage: ../../assets/blog/there-will-be-code.webp
 publishedOn: 2024-10-04
 tags: [ai, coding]
 ---

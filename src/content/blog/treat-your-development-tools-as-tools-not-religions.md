@@ -1,7 +1,7 @@
 ---
 title: Treat Your Development Tools As Tools, Not Religions
 description: Tools are meant to solve problems efficiently, not stifle innovation.
-heroImage: ../../../public/blog/treat-your-development-tools-as-tools-not-religions.webp
+heroImage: ../../assets/blog/treat-your-development-tools-as-tools-not-religions.webp
 publishedOn: 2024-04-19
 tags: [coding]
 ---

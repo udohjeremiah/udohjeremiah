@@ -1,45 +1,40 @@
 ---
-export type Props = Record<string, never>;
+import Icon from "@/components/Icon.astro";
 ---
 
 <button
   id="back-to-top"
+  type="button"
   aria-label="Back to top"
   class="bg-background text-foreground hover:bg-muted invisible fixed end-5 bottom-5 z-10 cursor-pointer rounded-full border p-2 opacity-0 shadow transition-all duration-300 ease-in-out"
 >
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-width="2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    class="size-5"
-  >
-    <path d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-  </svg>
+  <Icon name="arrow-up" class="size-5" />
 </button>
 
 <script>
-  const backToTop = document.getElementById("back-to-top") as HTMLButtonElement;
+  const backToTop = document.getElementById(
+    "back-to-top",
+  ) as HTMLButtonElement | null;
+  if (!backToTop) throw new Error("Back to top button not found");
+
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function toggleBackToTop() {
-    if (window.scrollY > 300) {
-      backToTop.classList.remove("opacity-0", "invisible");
-      backToTop.classList.add("opacity-100", "visible");
-    } else {
-      backToTop.classList.add("opacity-0", "invisible");
-      backToTop.classList.remove("opacity-100", "visible");
-    }
+    const isHidden = window.scrollY <= 300;
+    backToTop?.classList.toggle("opacity-0", isHidden);
+    backToTop?.classList.toggle("invisible", isHidden);
+    backToTop?.classList.toggle("opacity-100", !isHidden);
+    backToTop?.classList.toggle("visible", !isHidden);
   }
 
   function scrollToTop() {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion.matches ? "auto" : "smooth",
+    });
   }
 
-  window.addEventListener("scroll", toggleBackToTop);
+  window.addEventListener("scroll", toggleBackToTop, { passive: true });
   backToTop.addEventListener("click", scrollToTop);
+  toggleBackToTop();
 </script>

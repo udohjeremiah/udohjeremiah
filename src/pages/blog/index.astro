@@ -1,24 +1,22 @@
 ---
-import PageHeader from "@components/PageHeader.astro";
-import Tag from "@components/Tag.astro";
-import BaseLayout from "@layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 
-import fs from "fs";
-import path from "path";
-import { formatPostDate } from "src/utils";
+import PageHeader from "@/components/PageHeader.astro";
+import Tag from "@/components/Tag.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { formatPostDate } from "@/utils";
 
-const posts = (await getCollection("blog")).sort(
+const posts = (await getCollection("blog")).toSorted(
   (a, b) => b.data.publishedOn.getTime() - a.data.publishedOn.getTime(),
 );
 
 const postsByYear = posts.reduce<Record<number, typeof posts>>((acc, post) => {
-  const year = new Date(post.data.publishedOn).getFullYear();
+  const year = post.data.publishedOn.getFullYear();
   (acc[year] ||= []).push(post);
   return acc;
 }, {});
 
-const sortedPostsByYear = Object.entries(postsByYear).sort(
+const sortedPostsByYear = Object.entries(postsByYear).toSorted(
   ([a], [b]) => Number(b) - Number(a),
 );
 
@@ -27,14 +25,11 @@ const tagCounts = posts.reduce<Record<string, number>>((acc, post) => {
   return acc;
 }, {});
 
-const lastUpdated = new Date(
-  Math.max(
-    fs
-      .statSync(path.resolve(".", "src/pages/blog/index.astro"))
-      .mtime.getTime(),
-    new Date(posts[0]?.data.publishedOn ?? 0).getTime(),
-  ),
+const sortedTags = Object.entries(tagCounts).toSorted(([aTag], [bTag]) =>
+  aTag.localeCompare(bTag),
 );
+
+const lastUpdated = new Date(posts[0]?.data.publishedOn ?? 0);
 ---
 
 <BaseLayout title="Blog • Udoh Jeremiah" description="Long-form posts">
@@ -51,8 +46,8 @@ const lastUpdated = new Date(
       Blogs are medium (or sometimes lengthy), thoughtful, formal and
       well-structured content. It's where I share long-form content after days
       of rigorous refinement. You should read
-      <a href="/blog/is-blogging-still-relevant-for-programmers">this</a> if you think
-      blogging is no longer relevant for programmers.
+      <a href="/blog/is-blogging-still-relevant-for-programmers">this</a> if you
+      think blogging is no longer relevant for programmers.
     </p>
     <div class="space-y-2">
       <p class="text-sm font-semibold uppercase">Tags</p>
@@ -60,73 +55,67 @@ const lastUpdated = new Date(
         <a href="/blog" class="before:content-none hover:opacity-80">
           <Tag tag="all" count={posts.length} />
         </a>
-        {
-          Object.entries(tagCounts)
-            .sort(([aTag], [bTag]) => aTag.localeCompare(bTag))
-            .map(([tag, count]) => (
-              <a
-                href={`?tag=${encodeURIComponent(tag)}`}
-                class="before:content-none hover:opacity-80"
-              >
-                <Tag tag={tag} count={count} />
-              </a>
-            ))
-        }
+        {sortedTags.map(([tag, count]) => (
+          <a
+            href={`?tag=${encodeURIComponent(tag)}`}
+            class="before:content-none hover:opacity-80"
+          >
+            <Tag tag={tag} count={count} />
+          </a>
+        ))}
       </div>
       <div class="space-y-4">
-        {
-          sortedPostsByYear.map(([year, posts]) => (
-            <div data-year={year}>
-              <h2 class="text-muted-foreground border-b px-2 py-4 text-end font-mono">
-                {year}
-              </h2>
-              <ul>
-                {posts.map((post) => (
-                  <li data-tags={post.data.tags.join(",").toLowerCase()}>
-                    <a
-                      href={`/blog/${post.id}`}
-                      class="hover:bg-muted grid grid-cols-[1fr_auto] items-center gap-10 border-b px-2 py-4 whitespace-normal before:content-none"
-                    >
-                      <div class="flex flex-col gap-2 lg:flex-row lg:items-center">
-                        <span class="line-clamp-2">{post.data.title}</span>
-                        <div class="flex flex-wrap items-center gap-2 lg:flex-nowrap">
-                          {post.data.tags
-                            .sort((a, b) => a.localeCompare(b))
-                            .map((tag) => (
-                              <Tag tag={tag} />
-                            ))}
-                        </div>
+        {sortedPostsByYear.map(([year, yearPosts]) => (
+          <div data-year={year}>
+            <h2 class="text-muted-foreground border-b px-2 py-4 text-end font-mono">
+              {year}
+            </h2>
+            <ul>
+              {yearPosts.map((post) => (
+                <li data-tags={post.data.tags.join(",").toLowerCase()}>
+                  <a
+                    href={`/blog/${post.id}`}
+                    class="hover:bg-muted grid grid-cols-[1fr_auto] items-center gap-10 border-b px-2 py-4 whitespace-normal before:content-none"
+                  >
+                    <div class="flex flex-col gap-2 lg:flex-row lg:items-center">
+                      <span class="line-clamp-2">{post.data.title}</span>
+                      <div class="flex flex-wrap items-center gap-2 lg:flex-nowrap">
+                        {post.data.tags
+                          .toSorted((a, b) => a.localeCompare(b))
+                          .map((tag) => (
+                            <Tag tag={tag} />
+                          ))}
                       </div>
-                      <time class="text-muted-foreground font-mono uppercase">
-                        {formatPostDate(post.data.publishedOn)}
-                      </time>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+                    </div>
+                    <time class="text-muted-foreground font-mono uppercase">
+                      {formatPostDate(post.data.publishedOn)}
+                    </time>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   </main>
   <script>
     const params = new URLSearchParams(window.location.search);
     const tag = params.get("tag")?.toLowerCase();
-    const postsByYear = document.querySelectorAll("[data-year]");
-    const posts = document.querySelectorAll("li[data-tags]");
+    const postsByYear = document.querySelectorAll<HTMLElement>("[data-year]");
+    const posts = document.querySelectorAll<HTMLLIElement>("li[data-tags]");
 
-    (posts as NodeListOf<HTMLLIElement>).forEach((post) => {
+    posts.forEach((post) => {
       const tags = post.dataset.tags?.split(",");
       const shouldShow = !tag || tags?.includes(tag);
-      if (!shouldShow) post.style.display = "none";
+      post.hidden = !shouldShow;
     });
 
-    (postsByYear as NodeListOf<HTMLElement>).forEach((yearSection) => {
+    postsByYear.forEach((yearSection) => {
       const postsInYear = yearSection.querySelectorAll(
-        `li[data-tags]:not([style*='display: none'])`,
+        "li[data-tags]:not([hidden])",
       );
-      if (!postsInYear.length) yearSection.style.display = "none";
+      yearSection.hidden = postsInYear.length === 0;
     });
   </script>
 </BaseLayout>

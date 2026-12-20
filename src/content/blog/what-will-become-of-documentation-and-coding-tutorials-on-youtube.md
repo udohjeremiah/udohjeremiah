@@ -1,7 +1,7 @@
 ---
 title: What Will Become of Documentation and Coding Tutorials on YouTube
 description: A reflection on how AI is reshaping the way we learn programming—shifting from books and YouTube tutorials to chatbots—and what that means for deep technical knowledge and the future of software engineering.
-heroImage: ../../../public/blog/the-future-of-coding-tutorials.webp
+heroImage: ../../assets/blog/the-future-of-coding-tutorials.webp
 publishedOn: 2026-02-16
 tags: ["ai", "software engineering", "programming", "youtube", "documentation", "learning"]
 ---
